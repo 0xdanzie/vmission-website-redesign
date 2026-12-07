@@ -43,23 +43,10 @@ export default function PageTransition({ children }: PageTransitionProps) {
       }
 
       // Check if user prefers reduced motion
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prefersReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (prefersReduced) return;
-
-      // Check for Shared-Element Morph Source
-      const morphCard = anchor.closest('[data-morph-source]');
-      if (morphCard) {
-        const morphEl =
-          morphCard.querySelector('[data-morph-element]') ||
-          morphCard.querySelector('img') ||
-          morphCard;
-        if (morphEl) {
-          (morphEl as HTMLElement).style.setProperty('view-transition-name', 'vm-morph-entity');
-          setTimeout(() => {
-            (morphEl as HTMLElement).style.removeProperty('view-transition-name');
-          }, 1200);
-        }
-      }
 
       // Start instant tactile hairline indicator (0ms delay)
       setNavState('active');
@@ -75,31 +62,20 @@ export default function PageTransition({ children }: PageTransitionProps) {
   useEffect(() => {
     if (prevPathRef.current !== pathname) {
       prevPathRef.current = pathname;
-      const prefersReduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      if (!prefersReduced && typeof document !== 'undefined' && 'startViewTransition' in document) {
-        (document as unknown as { startViewTransition: (cb: () => void) => void }).startViewTransition(() => {
-          if (typeof window !== 'undefined' && window.lenisInstance) {
-            window.lenisInstance.scrollTo(0, { immediate: true });
-          } else {
-            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-          }
-          setKey(pathname);
-        });
-      } else {
-        if (typeof window !== 'undefined' && window.lenisInstance) {
-          window.lenisInstance.scrollTo(0, { immediate: true });
-        } else {
-          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-        }
-        setKey(pathname);
+      // Reset scroll position to top on route change
+      if (typeof window !== 'undefined' && (window as unknown as { lenisInstance?: { scrollTo: (target: number, opts?: { immediate: boolean }) => void } }).lenisInstance) {
+        (window as unknown as { lenisInstance: { scrollTo: (target: number, opts?: { immediate: boolean }) => void } }).lenisInstance.scrollTo(0, { immediate: true });
+      } else if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       }
 
+      setKey(pathname);
       setNavState('completing');
 
       const timer = setTimeout(() => {
         setNavState('idle');
-      }, 300);
+      }, 250);
 
       return () => clearTimeout(timer);
     }
@@ -119,7 +95,7 @@ export default function PageTransition({ children }: PageTransitionProps) {
         <div className={`${styles.hairlineProgress} ${hairlineClass}`} />
       </div>
 
-      {/* Main Content Area with Editorial Reveal */}
+      {/* Main Content Area with Restrained Editorial Reveal */}
       <div key={key} className={`${styles.pageWrapper} ${styles.editorialEntering}`}>
         {children}
       </div>

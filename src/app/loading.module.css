@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-12, 48px) var(--space-4, 16px);
-  background: var(--vm-ivory, #FDFBF7);
+  background: transparent;
 }
 
 .indicatorLine {
