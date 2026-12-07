@@ -1,0 +1,186 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum UserStatus {
+  INVITED
+  ACTIVE
+  SUSPENDED
+  DISABLED
+}
+
+enum MediaStatus {
+  ACTIVE
+  PROCESSING
+  ARCHIVED
+}
+
+model User {
+  id              String     @id @default(uuid()) @db.Char(36)
+  name            String     @db.VarChar(150)
+  email           String     @unique @db.VarChar(191)
+  password_hash   String     @db.VarChar(255)
+  status          UserStatus @default(INVITED)
+  last_login_at   DateTime?  @db.DateTime(3)
+  created_at      DateTime   @default(now()) @db.DateTime(3)
+  updated_at      DateTime   @updatedAt @db.DateTime(3)
+
+  roles           UserRole[]
+  sessions        UserSession[]
+  uploaded_media  MediaAsset[] @relation("MediaUploader")
+  audit_logs      AuditLog[]   @relation("AuditActor")
+  assigned_roles  UserRole[]   @relation("RoleAssigner")
+
+  @@index([status])
+  @@map("users")
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Char(36)
+  name        String   @unique @db.VarChar(80)
+  slug        String   @unique @db.VarChar(80)
+  description String?  @db.VarChar(255)
+  is_system   Boolean  @default(true)
+  created_at  DateTime @default(now()) @db.DateTime(3)
+  updated_at  DateTime @updatedAt @db.DateTime(3)
+
+  users       UserRole[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String   @id @default(uuid()) @db.Char(36)
+  permission_key String @unique @db.VarChar(150)
+  resource    String   @db.VarChar(100)
+  action      String   @db.VarChar(50)
+  description String?  @db.VarChar(255)
+  created_at  DateTime @default(now()) @db.DateTime(3)
+
+  roles       RolePermission[]
+
+  @@index([resource, action])
+  @@map("permissions")
+}
+
+model UserRole {
+  user_id       String   @db.Char(36)
+  role_id       String   @db.Char(36)
+  assigned_by_id String? @db.Char(36)
+  assigned_at   DateTime @default(now()) @db.DateTime(3)
+
+  user          User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  role          Role     @relation(fields: [role_id], references: [id], onDelete: Cascade)
+  assigned_by   User?    @relation("RoleAssigner", fields: [assigned_by_id], references: [id], onDelete: SetNull)
+
+  @@id([user_id, role_id])
+  @@index([role_id])
+  @@index([assigned_by_id])
+  @@map("user_roles")
+}
+
+model RolePermission {
+  role_id       String     @db.Char(36)
+  permission_id String     @db.Char(36)
+  created_at    DateTime   @default(now()) @db.DateTime(3)
+
+  role          Role       @relation(fields: [role_id], references: [id], onDelete: Cascade)
+  permission    Permission @relation(fields: [permission_id], references: [id], onDelete: Cascade)
+
+  @@id([role_id, permission_id])
+  @@index([permission_id])
+  @@map("role_permissions")
+}
+
+model UserSession {
+  id          String    @id @default(uuid()) @db.Char(36)
+  user_id     String    @db.Char(36)
+  token_hash  String    @unique @db.VarChar(255)
+  expires_at  DateTime  @db.DateTime(3)
+  revoked_at  DateTime? @db.DateTime(3)
+  ip_address  String?   @db.VarChar(45)
+  user_agent  String?   @db.VarChar(500)
+  created_at  DateTime  @default(now()) @db.DateTime(3)
+
+  user        User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id, expires_at])
+  @@index([expires_at])
+  @@map("user_sessions")
+}
+
+model Language {
+  code        String   @id @db.VarChar(10)
+  name        String   @db.VarChar(100)
+  native_name String?  @db.VarChar(100)
+  is_active   Boolean  @default(true)
+  is_default  Boolean  @default(false)
+  created_at  DateTime @default(now()) @db.DateTime(3)
+  updated_at  DateTime @updatedAt @db.DateTime(3)
+
+  @@index([is_active])
+  @@map("languages")
+}
+
+model ContentGroup {
+  id            String   @id @default(uuid()) @db.Char(36)
+  module        String   @db.VarChar(80)
+  canonical_key String   @db.VarChar(191)
+  created_at    DateTime @default(now()) @db.DateTime(3)
+  updated_at    DateTime @updatedAt @db.DateTime(3)
+
+  @@unique([module, canonical_key])
+  @@index([module])
+  @@map("content_groups")
+}
+
+model MediaAsset {
+  id                String      @id @default(uuid()) @db.Char(36)
+  uploaded_by_id    String?     @db.Char(36)
+  storage_provider  String      @db.VarChar(80)
+  storage_key       String      @db.VarChar(500)
+  original_filename String      @db.VarChar(255)
+  mime_type         String      @db.VarChar(150)
+  file_size         BigInt?
+  width             Int?
+  height            Int?
+  alt_text          String?     @db.VarChar(500)
+  caption           String?     @db.Text
+  checksum          String?     @db.VarChar(128)
+  status            MediaStatus @default(ACTIVE)
+  created_at        DateTime    @default(now()) @db.DateTime(3)
+  updated_at        DateTime    @updatedAt @db.DateTime(3)
+
+  uploader          User?       @relation("MediaUploader", fields: [uploaded_by_id], references: [id], onDelete: SetNull)
+
+  @@unique([storage_provider, storage_key])
+  @@index([uploaded_by_id])
+  @@index([mime_type])
+  @@index([status])
+  @@map("media_assets")
+}
+
+model AuditLog {
+  id          String   @id @default(uuid()) @db.Char(36)
+  actor_id    String?  @db.Char(36)
+  action      String   @db.VarChar(100)
+  entity_type String   @db.VarChar(100)
+  entity_id   String?  @db.VarChar(191)
+  description String?  @db.Text
+  ip_address  String?  @db.VarChar(45)
+  metadata    Json?
+  created_at  DateTime @default(now()) @db.DateTime(3)
+
+  actor       User?    @relation("AuditActor", fields: [actor_id], references: [id], onDelete: SetNull)
+
+  @@index([actor_id, created_at])
+  @@index([entity_type, entity_id])
+  @@index([action, created_at])
+  @@map("audit_logs")
+}
