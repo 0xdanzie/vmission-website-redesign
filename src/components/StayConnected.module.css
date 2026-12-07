@@ -1,0 +1,266 @@
+.section {
+  background: var(--vm-sand, #FAF6EE);
+  border-top: 1px solid var(--vm-border-light, rgba(197, 160, 89, 0.22));
+  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.intro {
+  max-width: 60ch;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-family: var(--font-ui, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--vm-brand-orange, #C96622);
+}
+
+.heading {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--vm-text-dark, #1E1916);
+}
+
+.heading em {
+  font-style: italic;
+  color: var(--vm-brand-orange, #C96622);
+}
+
+.lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--vm-text-muted, #665D55);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* Featured YouTube Card */
+.youtubeCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.65rem;
+  background: var(--vm-walnut, #1E1916);
+  color: var(--vm-text-inverse, #FDFBF7);
+  border-radius: 12px;
+  border: 1px solid var(--vm-walnut-border, #3D342E);
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.youtubeCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--vm-brand-orange, #C96622);
+}
+
+.youtubeCard:focus-visible,
+.channelLink:focus-visible,
+.communityBtn:focus-visible {
+  outline: 2px solid var(--vm-brand-orange, #C96622);
+  outline-offset: 2px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.iconBoxFeatured {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(201, 102, 34, 0.16);
+  color: var(--vm-brand-orange, #C96622);
+}
+
+.channelBadge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vm-brass, #C5A059);
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--vm-text-inverse, #FDFBF7);
+}
+
+.cardText {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--vm-text-light-muted, #B8AEA3);
+}
+
+.cardAction {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--vm-brand-orange, #C96622);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Official Channels List */
+.channelsCol {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.channelLink {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.1rem;
+  min-height: 64px;
+  background: var(--vm-bg-surface, #FFFFFF);
+  border: 1px solid var(--vm-sand-border, #DFD7C7);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--vm-text, #221D1A);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.channelLink:hover {
+  border-color: var(--vm-brand-orange, #C96622);
+  transform: translateY(-2px);
+}
+
+.iconBox {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--vm-sand, #FAF6EE);
+  color: var(--vm-brand-orange, #C96622);
+}
+
+.channelInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.channelInfo strong {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--vm-text-dark, #1E1916);
+}
+
+.channelInfo span {
+  font-size: 0.8rem;
+  color: var(--vm-text-muted, #665D55);
+}
+
+.arrow {
+  font-size: 0.95rem;
+  color: var(--vm-text-faint, #8E847A);
+}
+
+/* Community Facebook Group Card */
+.communityCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.65rem;
+  background: var(--vm-bg-surface, #FFFFFF);
+  border: 1px solid var(--vm-brass-border, rgba(197, 160, 89, 0.45));
+  border-radius: 12px;
+}
+
+.communityEyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--vm-green, #2D4F38);
+}
+
+.communityTitle {
+  margin: 0;
+  font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--vm-text-dark, #1E1916);
+}
+
+.communityText {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--vm-text-muted, #665D55);
+}
+
+.communityBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.7rem 1.2rem;
+  background: var(--vm-green, #2D4F38);
+  color: var(--vm-text-inverse, #FDFBF7);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.communityBtn:hover {
+  background: var(--vm-forest-dark, #1E3626);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .youtubeCard,
+  .channelLink {
+    transition: none;
+  }
+  .youtubeCard:hover,
+  .channelLink:hover {
+    transform: none;
+  }
+}

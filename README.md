@@ -1,6 +1,6 @@
 # Vedanta Mission — Digital Ashram & Advaita Vedanta Portal
 
-[![Next.js](https://img.shields.io/badge/Next.js-14.2.15-000000?style=flat&logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-14.2.35-000000?style=flat&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=flat&logo=react)](https://react.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5.3-3178C6?style=flat&logo=typescript)](https://www.typescriptlang.org/)
 [![Database](https://img.shields.io/badge/Database-Supabase%20PostgreSQL-2D4F38?style=flat&logo=supabase)](https://supabase.com)
@@ -56,7 +56,7 @@ The design system is defined through centralized CSS custom properties in `src/a
 
 ### Typography
 
-The typography system employs three complementary font families served via Google Fonts:
+The typography system employs complementary font families optimized via `next/font/google` (self-hosted with zero external render-blocking requests):
 
 1. **Cormorant Garamond** (`--font-display` / `--font-serif`): Classical serif typeface utilized for monumental headings, section titles, and chapter markers.
 2. **Plus Jakarta Sans** (`--font-ui` / `--font-sans`): Clean, modern sans-serif utilized for body reading copy, navigation, interactive controls, and metadata.
@@ -131,14 +131,14 @@ The application is built on a modern, decoupled architecture designed for absolu
 
 | Component | Technology | Version | Purpose |
 |---|---|---|---|
-| **Framework** | Next.js (App Router) | `14.2.15` | Application framework, routing, server components & API handlers |
+| **Framework** | Next.js (App Router) | `14.2.35` | Application framework, routing, server components & API handlers |
 | **Runtime & UI** | React | `18.3.1` | Component architecture and client hydration |
 | **Language** | TypeScript | `5.5.3` | Type safety and reliable data contracts across all modules |
 | **Styling** | CSS Modules | Native | Scoped, zero-runtime styling using native CSS custom properties |
 | **Database & Auth** | Supabase PostgreSQL | `^2.118.0` | Relational database, Auth, RLS policies, and secure RPC functions |
 | **SSR / Session** | `@supabase/ssr` | `^0.12.7` | Cookie-based session management in Server Components & Middleware |
 | **State Management** | React Context | Native | Continuous audio playback, optimistic updates, and admin permissions |
-| **Fonts** | Google Fonts | CDN | Cormorant Garamond, Plus Jakarta Sans, Noto Serif Devanagari |
+| **Fonts** | next/font/google | Native | Self-hosted Cormorant Garamond, Plus Jakarta Sans, Noto Serif Devanagari, Inter Tight |
 | **Deployment** | Vercel / Node.js Runtime | Production | Next.js hosting with server middleware, edge caching, and SSL |
 
 ### Application Architecture
@@ -285,7 +285,7 @@ The codebase adheres to accessibility best practices:
 
 ### Prerequisites
 
-- **Node.js:** `>= 18.17.0` (LTS recommended)
+- **Node.js:** `^20.0.0 || ^22.0.0` (Node 20 / 22 LTS recommended)
 - **npm:** `>= 9.0.0`
 
 ### 1. Installation
@@ -376,8 +376,8 @@ The application runs as a standard Next.js 14 App Router project with Node.js ru
 
 ## Project Status
 
-- **Public Website:** Production-ready. All scriptural discourse collections, ezines, and Gurukula course materials are compiled and active.
-- **Administrative CMS:** Production-ready. Fully integrated with Supabase PostgreSQL, role-based access control (Admin vs Editor), secure donation verification, and audit logging.
+- **Public Website:** Verification complete. All 42 static routes prerendered cleanly. Deployment status: **Pending owner approval** (no deployment executed).
+- **Administrative CMS:** Integrated with Supabase PostgreSQL, role-based access control (Admin vs Editor), secure donation verification, and offline fallback mode.
 
 ---
 

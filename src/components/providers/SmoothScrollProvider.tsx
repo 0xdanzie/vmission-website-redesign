@@ -33,6 +33,16 @@ export default function SmoothScrollProvider({ children }: SmoothScrollProviderP
 
       if (cancelled) return;
 
+      // Guard against any lingering instance from fast StrictMode remounts
+      if (window.lenisInstance) {
+        try {
+          window.lenisInstance.destroy();
+        } catch {
+          // ignore
+        }
+        delete window.lenisInstance;
+      }
+
       // Register ScrollTrigger with GSAP
       gsap.registerPlugin(ScrollTrigger);
 
@@ -50,6 +60,11 @@ export default function SmoothScrollProvider({ children }: SmoothScrollProviderP
         stopInertiaOnNavigate: true,
         respectReducedMotion: true, // Honors prefers-reduced-motion accessibility
       });
+
+      if (cancelled) {
+        lenis.destroy();
+        return;
+      }
 
       lenisRef.current = lenis;
       setLenisInstance(lenis);
@@ -97,6 +112,7 @@ export default function SmoothScrollProvider({ children }: SmoothScrollProviderP
       // Store cleanup fn on the ref so the outer effect can call it
       (lenisRef as React.MutableRefObject<typeof lenis & { _cleanup?: () => void }>).current._cleanup = () => {
         document.removeEventListener('click', handleAnchorClick);
+        lenis.off('scroll', ScrollTrigger.update);
         gsap.ticker.remove(tickerUpdate);
         lenis.destroy();
         if (window.lenisInstance === lenis) {
@@ -138,13 +154,23 @@ export default function SmoothScrollProvider({ children }: SmoothScrollProviderP
     // Default: reset scroll instantly on route transition
     lenisRef.current.scrollTo(0, { immediate: true });
 
-    // Defer ScrollTrigger refresh until new page dimensions settle
-    const refreshTimer = setTimeout(async () => {
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger');
-      ScrollTrigger.refresh();
-    }, 100);
+    // Refresh ScrollTrigger after two animation frames when new route layout settles
+    let raf1 = 0;
+    let raf2 = 0;
+    let active = true;
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(async () => {
+        if (!active) return;
+        const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+        if (active) ScrollTrigger.refresh();
+      });
+    });
 
-    return () => clearTimeout(refreshTimer);
+    return () => {
+      active = false;
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
   }, [pathname]);
 
   const scrollTo = useCallback((target: ScrollTarget, options?: ScrollOptions) => {

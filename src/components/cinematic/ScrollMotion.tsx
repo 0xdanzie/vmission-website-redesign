@@ -25,7 +25,7 @@ export default function ScrollMotion() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('vm-revealed');
+            entry.target.setAttribute('data-vm-reveal', 'visible');
             // Unobserve immediately: element stays permanently visible and stable
             // Ensures natural, friction-free scrolling in both downward and upward directions
             observer.unobserve(entry.target);
@@ -40,7 +40,7 @@ export default function ScrollMotion() {
     );
     observerRef.current = observer;
 
-    // Attach progressive reveals to main content sections
+    // Attach progressive reveals to main content sections via data-vm-reveal (never mutates React className)
     const frameId = requestAnimationFrame(() => {
       const windowHeight = window.innerHeight;
       const sections = document.querySelectorAll<HTMLElement>(
@@ -50,10 +50,10 @@ export default function ScrollMotion() {
       sections.forEach((sec) => {
         // Exclude elements already in view above the fold to prevent initial flash
         const rect = sec.getBoundingClientRect();
-        if (rect.top < windowHeight * 0.85) {
-          sec.classList.add('vm-scroll-section', 'vm-revealed');
+        if (rect.top < windowHeight * 0.9) {
+          sec.setAttribute('data-vm-reveal', 'visible');
         } else {
-          sec.classList.add('vm-scroll-section');
+          sec.setAttribute('data-vm-reveal', 'pending');
           observer.observe(sec);
         }
       });

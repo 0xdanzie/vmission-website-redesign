@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Page transition — saffron hairline on navigation, then a soft editorial
-   fade-in of the destination page.
+   Page transition — saffron hairline on navigation, then a fast, smooth
+   editorial reveal of destination page.
    ========================================================================== */
 
 .hairlineTrack {
@@ -17,7 +17,7 @@
 .hairlineProgress {
   height: 100%;
   width: 100%;
-  background: #e06328;
+  background: var(--vm-brand-orange, #C96622);
   transform-origin: left center;
   transform: scaleX(0);
   opacity: 0;
@@ -25,14 +25,14 @@
 
 .hairlineActive {
   opacity: 1;
-  transform: scaleX(0.7);
-  transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+  transform: scaleX(0.75);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease;
 }
 
 .hairlineCompleting {
   opacity: 1;
   transform: scaleX(1);
-  transition: transform 0.3s ease-out, opacity 0.35s ease 0.15s;
+  transition: transform 0.18s ease-out, opacity 0.2s ease 0.1s;
 }
 
 .hairlineDone {
@@ -47,13 +47,14 @@
 }
 
 .editorialEntering {
-  animation: ptEditorialIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: ptEditorialIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity, transform;
 }
 
 @keyframes ptEditorialIn {
   from {
-    opacity: 0;
-    transform: translateY(12px);
+    opacity: 0.88;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -69,5 +70,7 @@
 
   .editorialEntering {
     animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

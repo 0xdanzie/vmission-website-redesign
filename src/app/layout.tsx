@@ -1,6 +1,36 @@
 import type { Metadata } from 'next';
+import { Cormorant_Garamond, Plus_Jakarta_Sans, Noto_Serif_Devanagari, Inter_Tight } from 'next/font/google';
 import 'lenis/dist/lenis.css';
 import './globals.css';
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-plus-jakarta',
+  display: 'swap',
+});
+
+const notoSerifDevanagari = Noto_Serif_Devanagari({
+  subsets: ['devanagari', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-devanagari-var',
+  display: 'swap',
+});
+
+const interTight = Inter_Tight({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-inter-tight',
+  display: 'swap',
+});
 import { AudioPlayerProvider } from '@/context/AudioPlayerContext';
 import { ToastProvider } from '@/context/ToastContext';
 import { DataProvider } from '@/context/DataContext';
@@ -26,7 +56,7 @@ export const metadata: Metadata = {
     'Bhagavad Gita course',
     'Upanishad classes',
     'Tattva Bodha',
-    'Gangeshwar Mahadev Temple',
+    'Shiv Mandir',
     'Vedanta Sandesh',
   ],
   authors: [{ name: 'Vedanta Mission, Indore' }],
@@ -50,29 +80,27 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/brand/vedanta-mission/FAVICON/favicon.svg?v=2026', type: 'image/svg+xml' },
-      { url: '/favicon.svg?v=2026', type: 'image/svg+xml' },
-      { url: '/brand/vedanta-mission/FAVICON/favicon-32.png?v=2026', sizes: '32x32', type: 'image/png' },
-      { url: '/brand/vedanta-mission/FAVICON/favicon-16.png?v=2026', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon.ico?v=2026', sizes: 'any' },
+      { url: '/icon.svg?v=2', type: 'image/svg+xml' },
+      { url: '/favicon.svg?v=2', type: 'image/svg+xml' },
+      { url: '/brand/vedanta-mission/FAVICON/favicon-32.png?v=2', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/vedanta-mission/FAVICON/favicon-16.png?v=2', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon.ico?v=2', sizes: 'any' },
     ],
-    shortcut: '/brand/vedanta-mission/FAVICON/favicon.svg?v=2026',
+    shortcut: '/favicon.svg?v=2',
     apple: [
-      { url: '/brand/vedanta-mission/APP-ICONS/apple-touch-icon.png?v=2026', sizes: '180x180', type: 'image/png' },
+      { url: '/apple-icon.png?v=2', sizes: '180x180', type: 'image/png' },
     ],
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${plusJakarta.variable} ${notoSerifDevanagari.variable} ${interTight.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <link rel="icon" type="image/svg+xml" href="/brand/vedanta-mission/FAVICON/favicon.svg?v=2026" />
         <link rel="shortcut icon" href="/brand/vedanta-mission/FAVICON/favicon.svg?v=2026" />
         <link rel="icon" type="image/png" sizes="32x32" href="/brand/vedanta-mission/FAVICON/favicon-32.png?v=2026" />
