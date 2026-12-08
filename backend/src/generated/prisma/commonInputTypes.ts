@@ -287,6 +287,50 @@ export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
   _max?: Prisma.NestedJsonNullableFilter<$PrismaModel>
 }
 
+export type IntFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  in?: number[]
+  notIn?: number[]
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntFilter<$PrismaModel> | number
+}
+
+export type IntWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  in?: number[]
+  notIn?: number[]
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntWithAggregatesFilter<$PrismaModel> | number
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedIntFilter<$PrismaModel>
+  _max?: Prisma.NestedIntFilter<$PrismaModel>
+}
+
+export type EnumCourseFormatFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseFormat | Prisma.EnumCourseFormatFieldRefInput<$PrismaModel>
+  in?: $Enums.CourseFormat[]
+  notIn?: $Enums.CourseFormat[]
+  not?: Prisma.NestedEnumCourseFormatFilter<$PrismaModel> | $Enums.CourseFormat
+}
+
+export type EnumCourseFormatWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseFormat | Prisma.EnumCourseFormatFieldRefInput<$PrismaModel>
+  in?: $Enums.CourseFormat[]
+  notIn?: $Enums.CourseFormat[]
+  not?: Prisma.NestedEnumCourseFormatWithAggregatesFilter<$PrismaModel> | $Enums.CourseFormat
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCourseFormatFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCourseFormatFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[]
@@ -548,6 +592,50 @@ export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue
   gte?: runtime.InputJsonValue
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  in?: number[]
+  notIn?: number[]
+  lt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.IntFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedIntWithAggregatesFilter<$PrismaModel> | number
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _avg?: Prisma.NestedFloatFilter<$PrismaModel>
+  _sum?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedIntFilter<$PrismaModel>
+  _max?: Prisma.NestedIntFilter<$PrismaModel>
+}
+
+export type NestedFloatFilter<$PrismaModel = never> = {
+  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  in?: number[]
+  notIn?: number[]
+  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedFloatFilter<$PrismaModel> | number
+}
+
+export type NestedEnumCourseFormatFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseFormat | Prisma.EnumCourseFormatFieldRefInput<$PrismaModel>
+  in?: $Enums.CourseFormat[]
+  notIn?: $Enums.CourseFormat[]
+  not?: Prisma.NestedEnumCourseFormatFilter<$PrismaModel> | $Enums.CourseFormat
+}
+
+export type NestedEnumCourseFormatWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.CourseFormat | Prisma.EnumCourseFormatFieldRefInput<$PrismaModel>
+  in?: $Enums.CourseFormat[]
+  notIn?: $Enums.CourseFormat[]
+  not?: Prisma.NestedEnumCourseFormatWithAggregatesFilter<$PrismaModel> | $Enums.CourseFormat
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumCourseFormatFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumCourseFormatFilter<$PrismaModel>
 }
 
 

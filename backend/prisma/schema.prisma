@@ -21,20 +21,20 @@ enum MediaStatus {
 }
 
 model User {
-  id              String     @id @default(uuid()) @db.Char(36)
-  name            String     @db.VarChar(150)
-  email           String     @unique @db.VarChar(191)
-  password_hash   String     @db.VarChar(255)
-  status          UserStatus @default(INVITED)
-  last_login_at   DateTime?  @db.DateTime(3)
-  created_at      DateTime   @default(now()) @db.DateTime(3)
-  updated_at      DateTime   @updatedAt @db.DateTime(3)
+  id            String     @id @default(uuid()) @db.Char(36)
+  name          String     @db.VarChar(150)
+  email         String     @unique @db.VarChar(191)
+  password_hash String     @db.VarChar(255)
+  status        UserStatus @default(INVITED)
+  last_login_at DateTime?  @db.DateTime(3)
+  created_at    DateTime   @default(now()) @db.DateTime(3)
+  updated_at    DateTime   @updatedAt @db.DateTime(3)
 
-  roles           UserRole[]
-  sessions        UserSession[]
-  uploaded_media  MediaAsset[] @relation("MediaUploader")
-  audit_logs      AuditLog[]   @relation("AuditActor")
-  assigned_roles  UserRole[]   @relation("RoleAssigner")
+  roles          UserRole[]
+  sessions       UserSession[]
+  uploaded_media MediaAsset[]  @relation("MediaUploader")
+  audit_logs     AuditLog[]    @relation("AuditActor")
+  assigned_roles UserRole[]    @relation("RoleAssigner")
 
   @@index([status])
   @@map("users")
@@ -56,28 +56,28 @@ model Role {
 }
 
 model Permission {
-  id          String   @id @default(uuid()) @db.Char(36)
-  permission_key String @unique @db.VarChar(150)
-  resource    String   @db.VarChar(100)
-  action      String   @db.VarChar(50)
-  description String?  @db.VarChar(255)
-  created_at  DateTime @default(now()) @db.DateTime(3)
+  id             String   @id @default(uuid()) @db.Char(36)
+  permission_key String   @unique @db.VarChar(150)
+  resource       String   @db.VarChar(100)
+  action         String   @db.VarChar(50)
+  description    String?  @db.VarChar(255)
+  created_at     DateTime @default(now()) @db.DateTime(3)
 
-  roles       RolePermission[]
+  roles RolePermission[]
 
   @@index([resource, action])
   @@map("permissions")
 }
 
 model UserRole {
-  user_id       String   @db.Char(36)
-  role_id       String   @db.Char(36)
-  assigned_by_id String? @db.Char(36)
-  assigned_at   DateTime @default(now()) @db.DateTime(3)
+  user_id        String   @db.Char(36)
+  role_id        String   @db.Char(36)
+  assigned_by_id String?  @db.Char(36)
+  assigned_at    DateTime @default(now()) @db.DateTime(3)
 
-  user          User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
-  role          Role     @relation(fields: [role_id], references: [id], onDelete: Cascade)
-  assigned_by   User?    @relation("RoleAssigner", fields: [assigned_by_id], references: [id], onDelete: SetNull)
+  user        User  @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  role        Role  @relation(fields: [role_id], references: [id], onDelete: Cascade)
+  assigned_by User? @relation("RoleAssigner", fields: [assigned_by_id], references: [id], onDelete: SetNull)
 
   @@id([user_id, role_id])
   @@index([role_id])
@@ -86,12 +86,12 @@ model UserRole {
 }
 
 model RolePermission {
-  role_id       String     @db.Char(36)
-  permission_id String     @db.Char(36)
-  created_at    DateTime   @default(now()) @db.DateTime(3)
+  role_id       String   @db.Char(36)
+  permission_id String   @db.Char(36)
+  created_at    DateTime @default(now()) @db.DateTime(3)
 
-  role          Role       @relation(fields: [role_id], references: [id], onDelete: Cascade)
-  permission    Permission @relation(fields: [permission_id], references: [id], onDelete: Cascade)
+  role       Role       @relation(fields: [role_id], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permission_id], references: [id], onDelete: Cascade)
 
   @@id([role_id, permission_id])
   @@index([permission_id])
@@ -99,16 +99,16 @@ model RolePermission {
 }
 
 model UserSession {
-  id          String    @id @default(uuid()) @db.Char(36)
-  user_id     String    @db.Char(36)
-  token_hash  String    @unique @db.VarChar(255)
-  expires_at  DateTime  @db.DateTime(3)
-  revoked_at  DateTime? @db.DateTime(3)
-  ip_address  String?   @db.VarChar(45)
-  user_agent  String?   @db.VarChar(500)
-  created_at  DateTime  @default(now()) @db.DateTime(3)
+  id         String    @id @default(uuid()) @db.Char(36)
+  user_id    String    @db.Char(36)
+  token_hash String    @unique @db.VarChar(255)
+  expires_at DateTime  @db.DateTime(3)
+  revoked_at DateTime? @db.DateTime(3)
+  ip_address String?   @db.VarChar(45)
+  user_agent String?   @db.VarChar(500)
+  created_at DateTime  @default(now()) @db.DateTime(3)
 
-  user        User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
 
   @@index([user_id, expires_at])
   @@index([expires_at])
@@ -157,7 +157,12 @@ model MediaAsset {
   created_at        DateTime    @default(now()) @db.DateTime(3)
   updated_at        DateTime    @updatedAt @db.DateTime(3)
 
-  uploader          User?       @relation("MediaUploader", fields: [uploaded_by_id], references: [id], onDelete: SetNull)
+  uploader User? @relation("MediaUploader", fields: [uploaded_by_id], references: [id], onDelete: SetNull)
+
+  acharya_media     AcharyaMedia[]
+  event_media       EventMedia[]
+  publication_media PublicationMedia[]
+  teaching_media    TeachingMedia[]
 
   @@unique([storage_provider, storage_key])
   @@index([uploaded_by_id])
@@ -177,10 +182,474 @@ model AuditLog {
   metadata    Json?
   created_at  DateTime @default(now()) @db.DateTime(3)
 
-  actor       User?    @relation("AuditActor", fields: [actor_id], references: [id], onDelete: SetNull)
+  actor User? @relation("AuditActor", fields: [actor_id], references: [id], onDelete: SetNull)
 
   @@index([actor_id, created_at])
   @@index([entity_type, entity_id])
   @@index([action, created_at])
   @@map("audit_logs")
+}
+
+model Acharya {
+  id                 String   @id @default(uuid()) @db.Char(36)
+  slug               String   @unique @db.VarChar(191)
+  name               String   @db.VarChar(191)
+  honorific          String?  @db.VarChar(100)
+  role               String?  @db.VarChar(150)
+  short_bio          String?  @db.Text
+  full_bio           String?  @db.LongText
+  lineage            String?  @db.VarChar(255)
+  is_founder         Boolean  @default(false)
+  verification_state String?  @db.VarChar(80)
+  archival_notice    String?  @db.Text
+  is_published       Boolean  @default(false)
+  sort_order         Int      @default(0)
+  created_at         DateTime @default(now()) @db.DateTime(3)
+  updated_at         DateTime @updatedAt @db.DateTime(3)
+
+  milestones     AcharyaMilestone[]
+  media          AcharyaMedia[]
+  course_faculty CourseFaculty[]
+
+  @@index([is_published, sort_order])
+  @@index([name])
+  @@map("acharyas")
+}
+
+model AcharyaMilestone {
+  id          String   @id @default(uuid()) @db.Char(36)
+  acharya_id  String   @db.Char(36)
+  year        Int?
+  title       String   @db.VarChar(191)
+  description String?  @db.Text
+  sort_order  Int      @default(0)
+  created_at  DateTime @default(now()) @db.DateTime(3)
+  updated_at  DateTime @updatedAt @db.DateTime(3)
+
+  acharya Acharya @relation(fields: [acharya_id], references: [id], onDelete: Cascade)
+
+  @@index([acharya_id, sort_order])
+  @@map("acharya_milestones")
+}
+
+model AcharyaMedia {
+  acharya_id     String   @db.Char(36)
+  media_asset_id String   @db.Char(36)
+  media_role     String   @default("GALLERY") @db.VarChar(50)
+  sort_order     Int      @default(0)
+  created_at     DateTime @default(now()) @db.DateTime(3)
+
+  acharya     Acharya    @relation(fields: [acharya_id], references: [id], onDelete: Cascade)
+  media_asset MediaAsset @relation(fields: [media_asset_id], references: [id], onDelete: Restrict)
+
+  @@id([acharya_id, media_asset_id])
+  @@index([media_asset_id])
+  @@index([acharya_id, media_role, sort_order])
+  @@map("acharya_media")
+}
+
+enum CourseFormat {
+  ONLINE
+  RESIDENTIAL
+  CAMP
+  STUDY_GROUP
+}
+
+model Course {
+  id              String       @id @default(uuid()) @db.Char(36)
+  slug            String       @unique @db.VarChar(191)
+  canonical_id    String?      @db.VarChar(191)
+  title           String       @db.VarChar(255)
+  subtitle        String?      @db.VarChar(500)
+  format          CourseFormat
+  status          String?      @db.VarChar(80)
+  teacher         String?      @db.VarChar(191)
+  duration        String?      @db.VarChar(191)
+  fee             String?      @db.VarChar(100)
+  eligibility     String?      @db.Text
+  description     String?      @db.LongText
+  structure       String?      @db.LongText
+  dress_code      String?      @db.Text
+  open_lesson_url String?      @db.VarChar(1000)
+  ebook_url       String?      @db.VarChar(1000)
+  source_page_url String?      @db.VarChar(1000)
+  is_published    Boolean      @default(false)
+  sort_order      Int          @default(0)
+  created_at      DateTime     @default(now()) @db.DateTime(3)
+  updated_at      DateTime     @updatedAt @db.DateTime(3)
+
+  faculty           CourseFaculty[]
+  learning_outcomes CourseLearningOutcome[]
+  modules           CourseModule[]
+  sample_lessons    CourseSampleLesson[]
+  questionnaire     CourseQuestionnaireItem[]
+
+  @@index([is_published, sort_order])
+  @@index([format, status])
+  @@index([canonical_id])
+  @@map("courses")
+}
+
+model CourseFaculty {
+  id           String   @id @default(uuid()) @db.Char(36)
+  course_id    String   @db.Char(36)
+  acharya_id   String?  @db.Char(36)
+  faculty_name String   @db.VarChar(191)
+  sort_order   Int      @default(0)
+  created_at   DateTime @default(now()) @db.DateTime(3)
+
+  course  Course   @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  acharya Acharya? @relation(fields: [acharya_id], references: [id], onDelete: SetNull)
+
+  @@unique([course_id, faculty_name])
+  @@index([acharya_id])
+  @@index([course_id, sort_order])
+  @@map("course_faculty")
+}
+
+model CourseLearningOutcome {
+  id         String   @id @default(uuid()) @db.Char(36)
+  course_id  String   @db.Char(36)
+  outcome    String   @db.Text
+  sort_order Int      @default(0)
+  created_at DateTime @default(now()) @db.DateTime(3)
+
+  course Course @relation(fields: [course_id], references: [id], onDelete: Cascade)
+
+  @@index([course_id, sort_order])
+  @@map("course_learning_outcomes")
+}
+
+model CourseModule {
+  id            String   @id @default(uuid()) @db.Char(36)
+  course_id     String   @db.Char(36)
+  module_number Int
+  title         String   @db.VarChar(255)
+  description   String?  @db.LongText
+  sort_order    Int      @default(0)
+  created_at    DateTime @default(now()) @db.DateTime(3)
+  updated_at    DateTime @updatedAt @db.DateTime(3)
+
+  course  Course         @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  lessons CourseLesson[]
+
+  @@unique([course_id, module_number])
+  @@index([course_id, sort_order])
+  @@map("course_modules")
+}
+
+model CourseLesson {
+  id            String   @id @default(uuid()) @db.Char(36)
+  module_id     String   @db.Char(36)
+  lesson_number Int
+  title         String   @db.VarChar(255)
+  description   String?  @db.Text
+  download_url  String?  @db.VarChar(1000)
+  platform      String?  @db.VarChar(100)
+  sort_order    Int      @default(0)
+  created_at    DateTime @default(now()) @db.DateTime(3)
+  updated_at    DateTime @updatedAt @db.DateTime(3)
+
+  module CourseModule @relation(fields: [module_id], references: [id], onDelete: Cascade)
+
+  @@unique([module_id, lesson_number])
+  @@index([module_id, sort_order])
+  @@map("course_lessons")
+}
+
+model CourseSampleLesson {
+  id            String   @id @default(uuid()) @db.Char(36)
+  course_id     String   @db.Char(36)
+  lesson_number Int
+  title         String   @db.VarChar(255)
+  description   String?  @db.Text
+  download_url  String?  @db.VarChar(1000)
+  platform      String?  @db.VarChar(100)
+  sort_order    Int      @default(0)
+  created_at    DateTime @default(now()) @db.DateTime(3)
+
+  course Course @relation(fields: [course_id], references: [id], onDelete: Cascade)
+
+  @@index([course_id, sort_order])
+  @@map("course_sample_lessons")
+}
+
+model CourseQuestionnaireItem {
+  id            String   @id @default(uuid()) @db.Char(36)
+  course_id     String   @db.Char(36)
+  question      String   @db.Text
+  question_type String   @default("TEXT") @db.VarChar(50)
+  options       Json?
+  is_required   Boolean  @default(false)
+  sort_order    Int      @default(0)
+  created_at    DateTime @default(now()) @db.DateTime(3)
+  updated_at    DateTime @updatedAt @db.DateTime(3)
+
+  course Course @relation(fields: [course_id], references: [id], onDelete: Cascade)
+
+  @@index([course_id, sort_order])
+  @@map("course_questionnaire_items")
+}
+
+model Event {
+  id                 String    @id @default(uuid()) @db.Char(36)
+  slug               String?   @unique @db.VarChar(191)
+  canonical_id       String?   @db.VarChar(191)
+  title              String    @db.VarChar(255)
+  type               String    @db.VarChar(100)
+  entity_type        String?   @db.VarChar(100)
+  teacher            String?   @db.VarChar(191)
+  location           String?   @db.VarChar(255)
+  city               String?   @db.VarChar(150)
+  start_date         DateTime? @db.DateTime(3)
+  end_date           DateTime? @db.DateTime(3)
+  description        String?   @db.LongText
+  schedule           Json?
+  registration       String?   @db.Text
+  fee                String?   @db.VarChar(100)
+  is_past            Boolean   @default(false)
+  is_archival        Boolean   @default(false)
+  source_url         String?   @db.VarChar(1000)
+  is_published       Boolean   @default(false)
+  featured_media_url String?   @db.VarChar(1000)
+  local_image_path   String?   @db.VarChar(1000)
+  image_url          String?   @db.VarChar(1000)
+  source_post_id     String?   @db.VarChar(191)
+  sort_order         Int       @default(0)
+  created_at         DateTime  @default(now()) @db.DateTime(3)
+  updated_at         DateTime  @updatedAt @db.DateTime(3)
+
+  media EventMedia[]
+
+  @@index([is_published, start_date])
+  @@index([type, is_published])
+  @@index([canonical_id])
+  @@index([source_post_id])
+  @@index([is_past, is_archival])
+  @@map("events")
+}
+
+model EventMedia {
+  event_id       String   @db.Char(36)
+  media_asset_id String   @db.Char(36)
+  media_role     String   @default("GALLERY") @db.VarChar(50)
+  sort_order     Int      @default(0)
+  created_at     DateTime @default(now()) @db.DateTime(3)
+
+  event       Event      @relation(fields: [event_id], references: [id], onDelete: Cascade)
+  media_asset MediaAsset @relation(fields: [media_asset_id], references: [id], onDelete: Restrict)
+
+  @@id([event_id, media_asset_id])
+  @@index([media_asset_id])
+  @@index([event_id, media_role, sort_order])
+  @@map("event_media")
+}
+
+model Publication {
+  id               String   @id @default(uuid()) @db.Char(36)
+  canonical_id     String?  @db.VarChar(191)
+  type             String   @db.VarChar(100)
+  title            String   @db.VarChar(500)
+  month            String?  @db.VarChar(50)
+  year             Int?
+  cover_image      String?  @db.VarChar(1000)
+  language         String?  @db.VarChar(100)
+  download_url     String?  @db.VarChar(1000)
+  archive_url      String?  @db.VarChar(1000)
+  read_online_url  String?  @db.VarChar(1000)
+  description      String?  @db.LongText
+  is_latest        Boolean  @default(false)
+  page_count       Int?
+  author           String?  @db.VarChar(500)
+  local_cover      String?  @db.VarChar(1000)
+  source_cover_url String?  @db.VarChar(1000)
+  canonical_source String?  @db.VarChar(500)
+  external_url     String?  @db.VarChar(1000)
+  is_published     Boolean  @default(false)
+  sort_order       Int      @default(0)
+  created_at       DateTime @default(now()) @db.DateTime(3)
+  updated_at       DateTime @updatedAt @db.DateTime(3)
+
+  contributors   PublicationContributor[]
+  links          PublicationLink[]
+  media          PublicationMedia[]
+  teaching_links TeachingPublicationLink[]
+
+  @@index([type, is_published])
+  @@index([year, month])
+  @@index([is_latest, is_published])
+  @@index([canonical_id])
+  @@map("publications")
+}
+
+model Contributor {
+  id         String   @id @default(uuid()) @db.Char(36)
+  name       String   @unique @db.VarChar(191)
+  biography  String?  @db.Text
+  created_at DateTime @default(now()) @db.DateTime(3)
+  updated_at DateTime @updatedAt @db.DateTime(3)
+
+  publications PublicationContributor[]
+
+  @@map("contributors")
+}
+
+model PublicationContributor {
+  publication_id String   @db.Char(36)
+  contributor_id String   @db.Char(36)
+  role           String   @default("AUTHOR") @db.VarChar(80)
+  sort_order     Int      @default(0)
+  created_at     DateTime @default(now()) @db.DateTime(3)
+
+  publication Publication @relation(fields: [publication_id], references: [id], onDelete: Cascade)
+  contributor Contributor @relation(fields: [contributor_id], references: [id], onDelete: Restrict)
+
+  @@id([publication_id, contributor_id])
+  @@index([contributor_id])
+  @@index([publication_id, sort_order])
+  @@map("publication_contributors")
+}
+
+model PublicationLink {
+  id             String   @id @default(uuid()) @db.Char(36)
+  publication_id String   @db.Char(36)
+  provider       String?  @db.VarChar(100)
+  link_type      String   @db.VarChar(80)
+  label          String?  @db.VarChar(191)
+  url            String   @db.VarChar(1000)
+  is_primary     Boolean  @default(false)
+  sort_order     Int      @default(0)
+  created_at     DateTime @default(now()) @db.DateTime(3)
+  updated_at     DateTime @updatedAt @db.DateTime(3)
+
+  publication Publication @relation(fields: [publication_id], references: [id], onDelete: Cascade)
+
+  @@index([publication_id, link_type, sort_order])
+  @@index([provider])
+  @@map("publication_links")
+}
+
+model PublicationMedia {
+  publication_id String   @db.Char(36)
+  media_asset_id String   @db.Char(36)
+  media_role     String   @default("COVER") @db.VarChar(50)
+  sort_order     Int      @default(0)
+  created_at     DateTime @default(now()) @db.DateTime(3)
+
+  publication Publication @relation(fields: [publication_id], references: [id], onDelete: Cascade)
+  media_asset MediaAsset  @relation(fields: [media_asset_id], references: [id], onDelete: Restrict)
+
+  @@id([publication_id, media_asset_id])
+  @@index([media_asset_id])
+  @@index([publication_id, media_role, sort_order])
+  @@map("publication_media")
+}
+
+model Teaching {
+  id            String  @id @default(uuid()) @db.Char(36)
+  slug          String? @unique @db.VarChar(191)
+  title         String  @db.VarChar(500)
+  scripture     String? @db.VarChar(255)
+  teacher       String? @db.VarChar(191)
+  format        String? @db.VarChar(80)
+  language      String? @db.VarChar(100)
+  duration      String? @db.VarChar(100)
+  description   String? @db.LongText
+  topic         String? @db.VarChar(255)
+  category      String? @db.VarChar(100)
+  category_name String? @db.VarChar(191)
+
+  src                 String? @db.VarChar(1000)
+  audio_url           String? @db.VarChar(1000)
+  youtube_playlist_id String? @db.VarChar(191)
+  youtube_video_id    String? @db.VarChar(191)
+  thumbnail_src       String? @db.VarChar(1000)
+  source_host         String? @db.VarChar(191)
+
+  source_status       String? @db.VarChar(80)
+  verification_status String? @db.VarChar(80)
+  migration_status    String? @db.VarChar(80)
+
+  related_study_text String?   @db.VarChar(500)
+  article_body       String?   @db.LongText
+  published_date     DateTime? @db.DateTime(3)
+
+  canonical_id     String? @db.VarChar(191)
+  canonical_source String? @db.VarChar(500)
+  source_post_id   String? @db.VarChar(191)
+
+  is_published Boolean  @default(false)
+  sort_order   Int      @default(0)
+  created_at   DateTime @default(now()) @db.DateTime(3)
+  updated_at   DateTime @updatedAt @db.DateTime(3)
+
+  publications TeachingPublicationLink[]
+  media        TeachingMedia[]
+
+  @@index([format, is_published])
+  @@index([language, is_published])
+  @@index([category, is_published])
+  @@index([is_published, sort_order])
+  @@index([canonical_id])
+  @@index([source_post_id])
+  @@index([source_host])
+  @@map("teachings")
+}
+
+model TeachingPublicationLink {
+  teaching_id    String   @db.Char(36)
+  publication_id String   @db.Char(36)
+  created_at     DateTime @default(now()) @db.DateTime(3)
+
+  teaching    Teaching    @relation(fields: [teaching_id], references: [id], onDelete: Cascade)
+  publication Publication @relation(fields: [publication_id], references: [id], onDelete: Cascade)
+
+  @@id([teaching_id, publication_id])
+  @@index([publication_id])
+  @@map("teaching_publication_links")
+}
+
+model TeachingMedia {
+  teaching_id    String   @db.Char(36)
+  media_asset_id String   @db.Char(36)
+  media_role     String   @default("CONTENT") @db.VarChar(50)
+  sort_order     Int      @default(0)
+  created_at     DateTime @default(now()) @db.DateTime(3)
+
+  teaching    Teaching   @relation(fields: [teaching_id], references: [id], onDelete: Cascade)
+  media_asset MediaAsset @relation(fields: [media_asset_id], references: [id], onDelete: Restrict)
+
+  @@id([teaching_id, media_asset_id])
+  @@index([media_asset_id])
+  @@index([teaching_id, media_role, sort_order])
+  @@map("teaching_media")
+}
+
+model BlogPost {
+  id                String    @id @default(uuid()) @db.Char(36)
+  source_post_id    String?   @unique @db.VarChar(191)
+  slug              String?   @unique @db.VarChar(191)
+  title             String    @db.VarChar(500)
+  published_date    DateTime? @db.DateTime(3)
+  author            String?   @db.VarChar(191)
+  language          String?   @db.VarChar(100)
+  category          String?   @db.VarChar(191)
+  legacy_categories Json?
+  tags              Json?
+  excerpt           String?   @db.LongText
+  image             String?   @db.VarChar(1000)
+  canonical_route   String?   @db.VarChar(1000)
+  destination_type  String?   @db.VarChar(40)
+  legacy_url        String?   @db.VarChar(1000)
+  is_published      Boolean   @default(false)
+  sort_order        Int       @default(0)
+  created_at        DateTime  @default(now()) @db.DateTime(3)
+  updated_at        DateTime  @updatedAt @db.DateTime(3)
+
+  @@index([is_published, published_date])
+  @@index([category, is_published])
+  @@index([language, is_published])
+  @@index([destination_type])
+  @@index([is_published, sort_order])
+  @@map("blog_posts")
 }

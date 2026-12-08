@@ -26,3 +26,13 @@ export const MediaStatus = {
 } as const
 
 export type MediaStatus = (typeof MediaStatus)[keyof typeof MediaStatus]
+
+
+export const CourseFormat = {
+  ONLINE: 'ONLINE',
+  RESIDENTIAL: 'RESIDENTIAL',
+  CAMP: 'CAMP',
+  STUDY_GROUP: 'STUDY_GROUP'
+} as const
+
+export type CourseFormat = (typeof CourseFormat)[keyof typeof CourseFormat]

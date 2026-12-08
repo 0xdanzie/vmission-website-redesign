@@ -305,6 +305,10 @@ export type MediaAssetWhereInput = {
   created_at?: Prisma.DateTimeFilter<"MediaAsset"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"MediaAsset"> | Date | string
   uploader?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  acharya_media?: Prisma.AcharyaMediaListRelationFilter
+  event_media?: Prisma.EventMediaListRelationFilter
+  publication_media?: Prisma.PublicationMediaListRelationFilter
+  teaching_media?: Prisma.TeachingMediaListRelationFilter
 }
 
 export type MediaAssetOrderByWithRelationInput = {
@@ -324,6 +328,10 @@ export type MediaAssetOrderByWithRelationInput = {
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   uploader?: Prisma.UserOrderByWithRelationInput
+  acharya_media?: Prisma.AcharyaMediaOrderByRelationAggregateInput
+  event_media?: Prisma.EventMediaOrderByRelationAggregateInput
+  publication_media?: Prisma.PublicationMediaOrderByRelationAggregateInput
+  teaching_media?: Prisma.TeachingMediaOrderByRelationAggregateInput
   _relevance?: Prisma.MediaAssetOrderByRelevanceInput
 }
 
@@ -348,6 +356,10 @@ export type MediaAssetWhereUniqueInput = Prisma.AtLeast<{
   created_at?: Prisma.DateTimeFilter<"MediaAsset"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"MediaAsset"> | Date | string
   uploader?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  acharya_media?: Prisma.AcharyaMediaListRelationFilter
+  event_media?: Prisma.EventMediaListRelationFilter
+  publication_media?: Prisma.PublicationMediaListRelationFilter
+  teaching_media?: Prisma.TeachingMediaListRelationFilter
 }, "id" | "storage_provider_storage_key">
 
 export type MediaAssetOrderByWithAggregationInput = {
@@ -410,6 +422,10 @@ export type MediaAssetCreateInput = {
   created_at?: Date | string
   updated_at?: Date | string
   uploader?: Prisma.UserCreateNestedOneWithoutUploaded_mediaInput
+  acharya_media?: Prisma.AcharyaMediaCreateNestedManyWithoutMedia_assetInput
+  event_media?: Prisma.EventMediaCreateNestedManyWithoutMedia_assetInput
+  publication_media?: Prisma.PublicationMediaCreateNestedManyWithoutMedia_assetInput
+  teaching_media?: Prisma.TeachingMediaCreateNestedManyWithoutMedia_assetInput
 }
 
 export type MediaAssetUncheckedCreateInput = {
@@ -428,6 +444,10 @@ export type MediaAssetUncheckedCreateInput = {
   status?: $Enums.MediaStatus
   created_at?: Date | string
   updated_at?: Date | string
+  acharya_media?: Prisma.AcharyaMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  event_media?: Prisma.EventMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  publication_media?: Prisma.PublicationMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  teaching_media?: Prisma.TeachingMediaUncheckedCreateNestedManyWithoutMedia_assetInput
 }
 
 export type MediaAssetUpdateInput = {
@@ -446,6 +466,10 @@ export type MediaAssetUpdateInput = {
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploader?: Prisma.UserUpdateOneWithoutUploaded_mediaNestedInput
+  acharya_media?: Prisma.AcharyaMediaUpdateManyWithoutMedia_assetNestedInput
+  event_media?: Prisma.EventMediaUpdateManyWithoutMedia_assetNestedInput
+  publication_media?: Prisma.PublicationMediaUpdateManyWithoutMedia_assetNestedInput
+  teaching_media?: Prisma.TeachingMediaUpdateManyWithoutMedia_assetNestedInput
 }
 
 export type MediaAssetUncheckedUpdateInput = {
@@ -464,6 +488,10 @@ export type MediaAssetUncheckedUpdateInput = {
   status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acharya_media?: Prisma.AcharyaMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  event_media?: Prisma.EventMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  publication_media?: Prisma.PublicationMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  teaching_media?: Prisma.TeachingMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
 }
 
 export type MediaAssetCreateManyInput = {
@@ -606,6 +634,11 @@ export type MediaAssetSumOrderByAggregateInput = {
   height?: Prisma.SortOrder
 }
 
+export type MediaAssetScalarRelationFilter = {
+  is?: Prisma.MediaAssetWhereInput
+  isNot?: Prisma.MediaAssetWhereInput
+}
+
 export type MediaAssetCreateNestedManyWithoutUploaderInput = {
   create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutUploaderInput, Prisma.MediaAssetUncheckedCreateWithoutUploaderInput> | Prisma.MediaAssetCreateWithoutUploaderInput[] | Prisma.MediaAssetUncheckedCreateWithoutUploaderInput[]
   connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutUploaderInput | Prisma.MediaAssetCreateOrConnectWithoutUploaderInput[]
@@ -668,6 +701,62 @@ export type EnumMediaStatusFieldUpdateOperationsInput = {
   set?: $Enums.MediaStatus
 }
 
+export type MediaAssetCreateNestedOneWithoutAcharya_mediaInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutAcharya_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutAcharya_mediaInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutAcharya_mediaInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+}
+
+export type MediaAssetUpdateOneRequiredWithoutAcharya_mediaNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutAcharya_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutAcharya_mediaInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutAcharya_mediaInput
+  upsert?: Prisma.MediaAssetUpsertWithoutAcharya_mediaInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaAssetUpdateToOneWithWhereWithoutAcharya_mediaInput, Prisma.MediaAssetUpdateWithoutAcharya_mediaInput>, Prisma.MediaAssetUncheckedUpdateWithoutAcharya_mediaInput>
+}
+
+export type MediaAssetCreateNestedOneWithoutEvent_mediaInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutEvent_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutEvent_mediaInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutEvent_mediaInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+}
+
+export type MediaAssetUpdateOneRequiredWithoutEvent_mediaNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutEvent_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutEvent_mediaInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutEvent_mediaInput
+  upsert?: Prisma.MediaAssetUpsertWithoutEvent_mediaInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaAssetUpdateToOneWithWhereWithoutEvent_mediaInput, Prisma.MediaAssetUpdateWithoutEvent_mediaInput>, Prisma.MediaAssetUncheckedUpdateWithoutEvent_mediaInput>
+}
+
+export type MediaAssetCreateNestedOneWithoutPublication_mediaInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutPublication_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutPublication_mediaInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutPublication_mediaInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+}
+
+export type MediaAssetUpdateOneRequiredWithoutPublication_mediaNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutPublication_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutPublication_mediaInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutPublication_mediaInput
+  upsert?: Prisma.MediaAssetUpsertWithoutPublication_mediaInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaAssetUpdateToOneWithWhereWithoutPublication_mediaInput, Prisma.MediaAssetUpdateWithoutPublication_mediaInput>, Prisma.MediaAssetUncheckedUpdateWithoutPublication_mediaInput>
+}
+
+export type MediaAssetCreateNestedOneWithoutTeaching_mediaInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutTeaching_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutTeaching_mediaInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutTeaching_mediaInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+}
+
+export type MediaAssetUpdateOneRequiredWithoutTeaching_mediaNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutTeaching_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutTeaching_mediaInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutTeaching_mediaInput
+  upsert?: Prisma.MediaAssetUpsertWithoutTeaching_mediaInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaAssetUpdateToOneWithWhereWithoutTeaching_mediaInput, Prisma.MediaAssetUpdateWithoutTeaching_mediaInput>, Prisma.MediaAssetUncheckedUpdateWithoutTeaching_mediaInput>
+}
+
 export type MediaAssetCreateWithoutUploaderInput = {
   id?: string
   storage_provider: string
@@ -683,6 +772,10 @@ export type MediaAssetCreateWithoutUploaderInput = {
   status?: $Enums.MediaStatus
   created_at?: Date | string
   updated_at?: Date | string
+  acharya_media?: Prisma.AcharyaMediaCreateNestedManyWithoutMedia_assetInput
+  event_media?: Prisma.EventMediaCreateNestedManyWithoutMedia_assetInput
+  publication_media?: Prisma.PublicationMediaCreateNestedManyWithoutMedia_assetInput
+  teaching_media?: Prisma.TeachingMediaCreateNestedManyWithoutMedia_assetInput
 }
 
 export type MediaAssetUncheckedCreateWithoutUploaderInput = {
@@ -700,6 +793,10 @@ export type MediaAssetUncheckedCreateWithoutUploaderInput = {
   status?: $Enums.MediaStatus
   created_at?: Date | string
   updated_at?: Date | string
+  acharya_media?: Prisma.AcharyaMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  event_media?: Prisma.EventMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  publication_media?: Prisma.PublicationMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  teaching_media?: Prisma.TeachingMediaUncheckedCreateNestedManyWithoutMedia_assetInput
 }
 
 export type MediaAssetCreateOrConnectWithoutUploaderInput = {
@@ -749,6 +846,406 @@ export type MediaAssetScalarWhereInput = {
   updated_at?: Prisma.DateTimeFilter<"MediaAsset"> | Date | string
 }
 
+export type MediaAssetCreateWithoutAcharya_mediaInput = {
+  id?: string
+  storage_provider: string
+  storage_key: string
+  original_filename: string
+  mime_type: string
+  file_size?: bigint | number | null
+  width?: number | null
+  height?: number | null
+  alt_text?: string | null
+  caption?: string | null
+  checksum?: string | null
+  status?: $Enums.MediaStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  uploader?: Prisma.UserCreateNestedOneWithoutUploaded_mediaInput
+  event_media?: Prisma.EventMediaCreateNestedManyWithoutMedia_assetInput
+  publication_media?: Prisma.PublicationMediaCreateNestedManyWithoutMedia_assetInput
+  teaching_media?: Prisma.TeachingMediaCreateNestedManyWithoutMedia_assetInput
+}
+
+export type MediaAssetUncheckedCreateWithoutAcharya_mediaInput = {
+  id?: string
+  uploaded_by_id?: string | null
+  storage_provider: string
+  storage_key: string
+  original_filename: string
+  mime_type: string
+  file_size?: bigint | number | null
+  width?: number | null
+  height?: number | null
+  alt_text?: string | null
+  caption?: string | null
+  checksum?: string | null
+  status?: $Enums.MediaStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  event_media?: Prisma.EventMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  publication_media?: Prisma.PublicationMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  teaching_media?: Prisma.TeachingMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+}
+
+export type MediaAssetCreateOrConnectWithoutAcharya_mediaInput = {
+  where: Prisma.MediaAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutAcharya_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutAcharya_mediaInput>
+}
+
+export type MediaAssetUpsertWithoutAcharya_mediaInput = {
+  update: Prisma.XOR<Prisma.MediaAssetUpdateWithoutAcharya_mediaInput, Prisma.MediaAssetUncheckedUpdateWithoutAcharya_mediaInput>
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutAcharya_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutAcharya_mediaInput>
+  where?: Prisma.MediaAssetWhereInput
+}
+
+export type MediaAssetUpdateToOneWithWhereWithoutAcharya_mediaInput = {
+  where?: Prisma.MediaAssetWhereInput
+  data: Prisma.XOR<Prisma.MediaAssetUpdateWithoutAcharya_mediaInput, Prisma.MediaAssetUncheckedUpdateWithoutAcharya_mediaInput>
+}
+
+export type MediaAssetUpdateWithoutAcharya_mediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storage_provider?: Prisma.StringFieldUpdateOperationsInput | string
+  storage_key?: Prisma.StringFieldUpdateOperationsInput | string
+  original_filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mime_type?: Prisma.StringFieldUpdateOperationsInput | string
+  file_size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  alt_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploader?: Prisma.UserUpdateOneWithoutUploaded_mediaNestedInput
+  event_media?: Prisma.EventMediaUpdateManyWithoutMedia_assetNestedInput
+  publication_media?: Prisma.PublicationMediaUpdateManyWithoutMedia_assetNestedInput
+  teaching_media?: Prisma.TeachingMediaUpdateManyWithoutMedia_assetNestedInput
+}
+
+export type MediaAssetUncheckedUpdateWithoutAcharya_mediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  uploaded_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storage_provider?: Prisma.StringFieldUpdateOperationsInput | string
+  storage_key?: Prisma.StringFieldUpdateOperationsInput | string
+  original_filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mime_type?: Prisma.StringFieldUpdateOperationsInput | string
+  file_size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  alt_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  event_media?: Prisma.EventMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  publication_media?: Prisma.PublicationMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  teaching_media?: Prisma.TeachingMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+}
+
+export type MediaAssetCreateWithoutEvent_mediaInput = {
+  id?: string
+  storage_provider: string
+  storage_key: string
+  original_filename: string
+  mime_type: string
+  file_size?: bigint | number | null
+  width?: number | null
+  height?: number | null
+  alt_text?: string | null
+  caption?: string | null
+  checksum?: string | null
+  status?: $Enums.MediaStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  uploader?: Prisma.UserCreateNestedOneWithoutUploaded_mediaInput
+  acharya_media?: Prisma.AcharyaMediaCreateNestedManyWithoutMedia_assetInput
+  publication_media?: Prisma.PublicationMediaCreateNestedManyWithoutMedia_assetInput
+  teaching_media?: Prisma.TeachingMediaCreateNestedManyWithoutMedia_assetInput
+}
+
+export type MediaAssetUncheckedCreateWithoutEvent_mediaInput = {
+  id?: string
+  uploaded_by_id?: string | null
+  storage_provider: string
+  storage_key: string
+  original_filename: string
+  mime_type: string
+  file_size?: bigint | number | null
+  width?: number | null
+  height?: number | null
+  alt_text?: string | null
+  caption?: string | null
+  checksum?: string | null
+  status?: $Enums.MediaStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  acharya_media?: Prisma.AcharyaMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  publication_media?: Prisma.PublicationMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  teaching_media?: Prisma.TeachingMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+}
+
+export type MediaAssetCreateOrConnectWithoutEvent_mediaInput = {
+  where: Prisma.MediaAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutEvent_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutEvent_mediaInput>
+}
+
+export type MediaAssetUpsertWithoutEvent_mediaInput = {
+  update: Prisma.XOR<Prisma.MediaAssetUpdateWithoutEvent_mediaInput, Prisma.MediaAssetUncheckedUpdateWithoutEvent_mediaInput>
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutEvent_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutEvent_mediaInput>
+  where?: Prisma.MediaAssetWhereInput
+}
+
+export type MediaAssetUpdateToOneWithWhereWithoutEvent_mediaInput = {
+  where?: Prisma.MediaAssetWhereInput
+  data: Prisma.XOR<Prisma.MediaAssetUpdateWithoutEvent_mediaInput, Prisma.MediaAssetUncheckedUpdateWithoutEvent_mediaInput>
+}
+
+export type MediaAssetUpdateWithoutEvent_mediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storage_provider?: Prisma.StringFieldUpdateOperationsInput | string
+  storage_key?: Prisma.StringFieldUpdateOperationsInput | string
+  original_filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mime_type?: Prisma.StringFieldUpdateOperationsInput | string
+  file_size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  alt_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploader?: Prisma.UserUpdateOneWithoutUploaded_mediaNestedInput
+  acharya_media?: Prisma.AcharyaMediaUpdateManyWithoutMedia_assetNestedInput
+  publication_media?: Prisma.PublicationMediaUpdateManyWithoutMedia_assetNestedInput
+  teaching_media?: Prisma.TeachingMediaUpdateManyWithoutMedia_assetNestedInput
+}
+
+export type MediaAssetUncheckedUpdateWithoutEvent_mediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  uploaded_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storage_provider?: Prisma.StringFieldUpdateOperationsInput | string
+  storage_key?: Prisma.StringFieldUpdateOperationsInput | string
+  original_filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mime_type?: Prisma.StringFieldUpdateOperationsInput | string
+  file_size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  alt_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acharya_media?: Prisma.AcharyaMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  publication_media?: Prisma.PublicationMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  teaching_media?: Prisma.TeachingMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+}
+
+export type MediaAssetCreateWithoutPublication_mediaInput = {
+  id?: string
+  storage_provider: string
+  storage_key: string
+  original_filename: string
+  mime_type: string
+  file_size?: bigint | number | null
+  width?: number | null
+  height?: number | null
+  alt_text?: string | null
+  caption?: string | null
+  checksum?: string | null
+  status?: $Enums.MediaStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  uploader?: Prisma.UserCreateNestedOneWithoutUploaded_mediaInput
+  acharya_media?: Prisma.AcharyaMediaCreateNestedManyWithoutMedia_assetInput
+  event_media?: Prisma.EventMediaCreateNestedManyWithoutMedia_assetInput
+  teaching_media?: Prisma.TeachingMediaCreateNestedManyWithoutMedia_assetInput
+}
+
+export type MediaAssetUncheckedCreateWithoutPublication_mediaInput = {
+  id?: string
+  uploaded_by_id?: string | null
+  storage_provider: string
+  storage_key: string
+  original_filename: string
+  mime_type: string
+  file_size?: bigint | number | null
+  width?: number | null
+  height?: number | null
+  alt_text?: string | null
+  caption?: string | null
+  checksum?: string | null
+  status?: $Enums.MediaStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  acharya_media?: Prisma.AcharyaMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  event_media?: Prisma.EventMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  teaching_media?: Prisma.TeachingMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+}
+
+export type MediaAssetCreateOrConnectWithoutPublication_mediaInput = {
+  where: Prisma.MediaAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutPublication_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutPublication_mediaInput>
+}
+
+export type MediaAssetUpsertWithoutPublication_mediaInput = {
+  update: Prisma.XOR<Prisma.MediaAssetUpdateWithoutPublication_mediaInput, Prisma.MediaAssetUncheckedUpdateWithoutPublication_mediaInput>
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutPublication_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutPublication_mediaInput>
+  where?: Prisma.MediaAssetWhereInput
+}
+
+export type MediaAssetUpdateToOneWithWhereWithoutPublication_mediaInput = {
+  where?: Prisma.MediaAssetWhereInput
+  data: Prisma.XOR<Prisma.MediaAssetUpdateWithoutPublication_mediaInput, Prisma.MediaAssetUncheckedUpdateWithoutPublication_mediaInput>
+}
+
+export type MediaAssetUpdateWithoutPublication_mediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storage_provider?: Prisma.StringFieldUpdateOperationsInput | string
+  storage_key?: Prisma.StringFieldUpdateOperationsInput | string
+  original_filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mime_type?: Prisma.StringFieldUpdateOperationsInput | string
+  file_size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  alt_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploader?: Prisma.UserUpdateOneWithoutUploaded_mediaNestedInput
+  acharya_media?: Prisma.AcharyaMediaUpdateManyWithoutMedia_assetNestedInput
+  event_media?: Prisma.EventMediaUpdateManyWithoutMedia_assetNestedInput
+  teaching_media?: Prisma.TeachingMediaUpdateManyWithoutMedia_assetNestedInput
+}
+
+export type MediaAssetUncheckedUpdateWithoutPublication_mediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  uploaded_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storage_provider?: Prisma.StringFieldUpdateOperationsInput | string
+  storage_key?: Prisma.StringFieldUpdateOperationsInput | string
+  original_filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mime_type?: Prisma.StringFieldUpdateOperationsInput | string
+  file_size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  alt_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acharya_media?: Prisma.AcharyaMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  event_media?: Prisma.EventMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  teaching_media?: Prisma.TeachingMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+}
+
+export type MediaAssetCreateWithoutTeaching_mediaInput = {
+  id?: string
+  storage_provider: string
+  storage_key: string
+  original_filename: string
+  mime_type: string
+  file_size?: bigint | number | null
+  width?: number | null
+  height?: number | null
+  alt_text?: string | null
+  caption?: string | null
+  checksum?: string | null
+  status?: $Enums.MediaStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  uploader?: Prisma.UserCreateNestedOneWithoutUploaded_mediaInput
+  acharya_media?: Prisma.AcharyaMediaCreateNestedManyWithoutMedia_assetInput
+  event_media?: Prisma.EventMediaCreateNestedManyWithoutMedia_assetInput
+  publication_media?: Prisma.PublicationMediaCreateNestedManyWithoutMedia_assetInput
+}
+
+export type MediaAssetUncheckedCreateWithoutTeaching_mediaInput = {
+  id?: string
+  uploaded_by_id?: string | null
+  storage_provider: string
+  storage_key: string
+  original_filename: string
+  mime_type: string
+  file_size?: bigint | number | null
+  width?: number | null
+  height?: number | null
+  alt_text?: string | null
+  caption?: string | null
+  checksum?: string | null
+  status?: $Enums.MediaStatus
+  created_at?: Date | string
+  updated_at?: Date | string
+  acharya_media?: Prisma.AcharyaMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  event_media?: Prisma.EventMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+  publication_media?: Prisma.PublicationMediaUncheckedCreateNestedManyWithoutMedia_assetInput
+}
+
+export type MediaAssetCreateOrConnectWithoutTeaching_mediaInput = {
+  where: Prisma.MediaAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutTeaching_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutTeaching_mediaInput>
+}
+
+export type MediaAssetUpsertWithoutTeaching_mediaInput = {
+  update: Prisma.XOR<Prisma.MediaAssetUpdateWithoutTeaching_mediaInput, Prisma.MediaAssetUncheckedUpdateWithoutTeaching_mediaInput>
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutTeaching_mediaInput, Prisma.MediaAssetUncheckedCreateWithoutTeaching_mediaInput>
+  where?: Prisma.MediaAssetWhereInput
+}
+
+export type MediaAssetUpdateToOneWithWhereWithoutTeaching_mediaInput = {
+  where?: Prisma.MediaAssetWhereInput
+  data: Prisma.XOR<Prisma.MediaAssetUpdateWithoutTeaching_mediaInput, Prisma.MediaAssetUncheckedUpdateWithoutTeaching_mediaInput>
+}
+
+export type MediaAssetUpdateWithoutTeaching_mediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storage_provider?: Prisma.StringFieldUpdateOperationsInput | string
+  storage_key?: Prisma.StringFieldUpdateOperationsInput | string
+  original_filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mime_type?: Prisma.StringFieldUpdateOperationsInput | string
+  file_size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  alt_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploader?: Prisma.UserUpdateOneWithoutUploaded_mediaNestedInput
+  acharya_media?: Prisma.AcharyaMediaUpdateManyWithoutMedia_assetNestedInput
+  event_media?: Prisma.EventMediaUpdateManyWithoutMedia_assetNestedInput
+  publication_media?: Prisma.PublicationMediaUpdateManyWithoutMedia_assetNestedInput
+}
+
+export type MediaAssetUncheckedUpdateWithoutTeaching_mediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  uploaded_by_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  storage_provider?: Prisma.StringFieldUpdateOperationsInput | string
+  storage_key?: Prisma.StringFieldUpdateOperationsInput | string
+  original_filename?: Prisma.StringFieldUpdateOperationsInput | string
+  mime_type?: Prisma.StringFieldUpdateOperationsInput | string
+  file_size?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  width?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  height?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  alt_text?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  caption?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checksum?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acharya_media?: Prisma.AcharyaMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  event_media?: Prisma.EventMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  publication_media?: Prisma.PublicationMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+}
+
 export type MediaAssetCreateManyUploaderInput = {
   id?: string
   storage_provider: string
@@ -781,6 +1278,10 @@ export type MediaAssetUpdateWithoutUploaderInput = {
   status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acharya_media?: Prisma.AcharyaMediaUpdateManyWithoutMedia_assetNestedInput
+  event_media?: Prisma.EventMediaUpdateManyWithoutMedia_assetNestedInput
+  publication_media?: Prisma.PublicationMediaUpdateManyWithoutMedia_assetNestedInput
+  teaching_media?: Prisma.TeachingMediaUpdateManyWithoutMedia_assetNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutUploaderInput = {
@@ -798,6 +1299,10 @@ export type MediaAssetUncheckedUpdateWithoutUploaderInput = {
   status?: Prisma.EnumMediaStatusFieldUpdateOperationsInput | $Enums.MediaStatus
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  acharya_media?: Prisma.AcharyaMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  event_media?: Prisma.EventMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  publication_media?: Prisma.PublicationMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
+  teaching_media?: Prisma.TeachingMediaUncheckedUpdateManyWithoutMedia_assetNestedInput
 }
 
 export type MediaAssetUncheckedUpdateManyWithoutUploaderInput = {
@@ -818,6 +1323,62 @@ export type MediaAssetUncheckedUpdateManyWithoutUploaderInput = {
 }
 
 
+/**
+ * Count Type MediaAssetCountOutputType
+ */
+
+export type MediaAssetCountOutputType = {
+  acharya_media: number
+  event_media: number
+  publication_media: number
+  teaching_media: number
+}
+
+export type MediaAssetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  acharya_media?: boolean | MediaAssetCountOutputTypeCountAcharya_mediaArgs
+  event_media?: boolean | MediaAssetCountOutputTypeCountEvent_mediaArgs
+  publication_media?: boolean | MediaAssetCountOutputTypeCountPublication_mediaArgs
+  teaching_media?: boolean | MediaAssetCountOutputTypeCountTeaching_mediaArgs
+}
+
+/**
+ * MediaAssetCountOutputType without action
+ */
+export type MediaAssetCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MediaAssetCountOutputType
+   */
+  select?: Prisma.MediaAssetCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * MediaAssetCountOutputType without action
+ */
+export type MediaAssetCountOutputTypeCountAcharya_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AcharyaMediaWhereInput
+}
+
+/**
+ * MediaAssetCountOutputType without action
+ */
+export type MediaAssetCountOutputTypeCountEvent_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EventMediaWhereInput
+}
+
+/**
+ * MediaAssetCountOutputType without action
+ */
+export type MediaAssetCountOutputTypeCountPublication_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PublicationMediaWhereInput
+}
+
+/**
+ * MediaAssetCountOutputType without action
+ */
+export type MediaAssetCountOutputTypeCountTeaching_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TeachingMediaWhereInput
+}
+
 
 export type MediaAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -836,6 +1397,11 @@ export type MediaAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   created_at?: boolean
   updated_at?: boolean
   uploader?: boolean | Prisma.MediaAsset$uploaderArgs<ExtArgs>
+  acharya_media?: boolean | Prisma.MediaAsset$acharya_mediaArgs<ExtArgs>
+  event_media?: boolean | Prisma.MediaAsset$event_mediaArgs<ExtArgs>
+  publication_media?: boolean | Prisma.MediaAsset$publication_mediaArgs<ExtArgs>
+  teaching_media?: boolean | Prisma.MediaAsset$teaching_mediaArgs<ExtArgs>
+  _count?: boolean | Prisma.MediaAssetCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mediaAsset"]>
 
 
@@ -861,12 +1427,21 @@ export type MediaAssetSelectScalar = {
 export type MediaAssetOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "uploaded_by_id" | "storage_provider" | "storage_key" | "original_filename" | "mime_type" | "file_size" | "width" | "height" | "alt_text" | "caption" | "checksum" | "status" | "created_at" | "updated_at", ExtArgs["result"]["mediaAsset"]>
 export type MediaAssetInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   uploader?: boolean | Prisma.MediaAsset$uploaderArgs<ExtArgs>
+  acharya_media?: boolean | Prisma.MediaAsset$acharya_mediaArgs<ExtArgs>
+  event_media?: boolean | Prisma.MediaAsset$event_mediaArgs<ExtArgs>
+  publication_media?: boolean | Prisma.MediaAsset$publication_mediaArgs<ExtArgs>
+  teaching_media?: boolean | Prisma.MediaAsset$teaching_mediaArgs<ExtArgs>
+  _count?: boolean | Prisma.MediaAssetCountOutputTypeDefaultArgs<ExtArgs>
 }
 
 export type $MediaAssetPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "MediaAsset"
   objects: {
     uploader: Prisma.$UserPayload<ExtArgs> | null
+    acharya_media: Prisma.$AcharyaMediaPayload<ExtArgs>[]
+    event_media: Prisma.$EventMediaPayload<ExtArgs>[]
+    publication_media: Prisma.$PublicationMediaPayload<ExtArgs>[]
+    teaching_media: Prisma.$TeachingMediaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1225,6 +1800,10 @@ readonly fields: MediaAssetFieldRefs;
 export interface Prisma__MediaAssetClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   uploader<T extends Prisma.MediaAsset$uploaderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$uploaderArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  acharya_media<T extends Prisma.MediaAsset$acharya_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$acharya_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcharyaMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  event_media<T extends Prisma.MediaAsset$event_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$event_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EventMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  publication_media<T extends Prisma.MediaAsset$publication_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$publication_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PublicationMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  teaching_media<T extends Prisma.MediaAsset$teaching_mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$teaching_mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeachingMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1633,6 +2212,102 @@ export type MediaAsset$uploaderArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.UserInclude<ExtArgs> | null
   where?: Prisma.UserWhereInput
+}
+
+/**
+ * MediaAsset.acharya_media
+ */
+export type MediaAsset$acharya_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AcharyaMedia
+   */
+  select?: Prisma.AcharyaMediaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AcharyaMedia
+   */
+  omit?: Prisma.AcharyaMediaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AcharyaMediaInclude<ExtArgs> | null
+  where?: Prisma.AcharyaMediaWhereInput
+  orderBy?: Prisma.AcharyaMediaOrderByWithRelationInput | Prisma.AcharyaMediaOrderByWithRelationInput[]
+  cursor?: Prisma.AcharyaMediaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AcharyaMediaScalarFieldEnum | Prisma.AcharyaMediaScalarFieldEnum[]
+}
+
+/**
+ * MediaAsset.event_media
+ */
+export type MediaAsset$event_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EventMedia
+   */
+  select?: Prisma.EventMediaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EventMedia
+   */
+  omit?: Prisma.EventMediaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EventMediaInclude<ExtArgs> | null
+  where?: Prisma.EventMediaWhereInput
+  orderBy?: Prisma.EventMediaOrderByWithRelationInput | Prisma.EventMediaOrderByWithRelationInput[]
+  cursor?: Prisma.EventMediaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EventMediaScalarFieldEnum | Prisma.EventMediaScalarFieldEnum[]
+}
+
+/**
+ * MediaAsset.publication_media
+ */
+export type MediaAsset$publication_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PublicationMedia
+   */
+  select?: Prisma.PublicationMediaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PublicationMedia
+   */
+  omit?: Prisma.PublicationMediaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PublicationMediaInclude<ExtArgs> | null
+  where?: Prisma.PublicationMediaWhereInput
+  orderBy?: Prisma.PublicationMediaOrderByWithRelationInput | Prisma.PublicationMediaOrderByWithRelationInput[]
+  cursor?: Prisma.PublicationMediaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PublicationMediaScalarFieldEnum | Prisma.PublicationMediaScalarFieldEnum[]
+}
+
+/**
+ * MediaAsset.teaching_media
+ */
+export type MediaAsset$teaching_mediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TeachingMedia
+   */
+  select?: Prisma.TeachingMediaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TeachingMedia
+   */
+  omit?: Prisma.TeachingMediaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TeachingMediaInclude<ExtArgs> | null
+  where?: Prisma.TeachingMediaWhereInput
+  orderBy?: Prisma.TeachingMediaOrderByWithRelationInput | Prisma.TeachingMediaOrderByWithRelationInput[]
+  cursor?: Prisma.TeachingMediaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TeachingMediaScalarFieldEnum | Prisma.TeachingMediaScalarFieldEnum[]
 }
 
 /**

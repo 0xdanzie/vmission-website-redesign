@@ -91,3 +91,108 @@ export type MediaAsset = Prisma.MediaAssetModel
  * 
  */
 export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model Acharya
+ * 
+ */
+export type Acharya = Prisma.AcharyaModel
+/**
+ * Model AcharyaMilestone
+ * 
+ */
+export type AcharyaMilestone = Prisma.AcharyaMilestoneModel
+/**
+ * Model AcharyaMedia
+ * 
+ */
+export type AcharyaMedia = Prisma.AcharyaMediaModel
+/**
+ * Model Course
+ * 
+ */
+export type Course = Prisma.CourseModel
+/**
+ * Model CourseFaculty
+ * 
+ */
+export type CourseFaculty = Prisma.CourseFacultyModel
+/**
+ * Model CourseLearningOutcome
+ * 
+ */
+export type CourseLearningOutcome = Prisma.CourseLearningOutcomeModel
+/**
+ * Model CourseModule
+ * 
+ */
+export type CourseModule = Prisma.CourseModuleModel
+/**
+ * Model CourseLesson
+ * 
+ */
+export type CourseLesson = Prisma.CourseLessonModel
+/**
+ * Model CourseSampleLesson
+ * 
+ */
+export type CourseSampleLesson = Prisma.CourseSampleLessonModel
+/**
+ * Model CourseQuestionnaireItem
+ * 
+ */
+export type CourseQuestionnaireItem = Prisma.CourseQuestionnaireItemModel
+/**
+ * Model Event
+ * 
+ */
+export type Event = Prisma.EventModel
+/**
+ * Model EventMedia
+ * 
+ */
+export type EventMedia = Prisma.EventMediaModel
+/**
+ * Model Publication
+ * 
+ */
+export type Publication = Prisma.PublicationModel
+/**
+ * Model Contributor
+ * 
+ */
+export type Contributor = Prisma.ContributorModel
+/**
+ * Model PublicationContributor
+ * 
+ */
+export type PublicationContributor = Prisma.PublicationContributorModel
+/**
+ * Model PublicationLink
+ * 
+ */
+export type PublicationLink = Prisma.PublicationLinkModel
+/**
+ * Model PublicationMedia
+ * 
+ */
+export type PublicationMedia = Prisma.PublicationMediaModel
+/**
+ * Model Teaching
+ * 
+ */
+export type Teaching = Prisma.TeachingModel
+/**
+ * Model TeachingPublicationLink
+ * 
+ */
+export type TeachingPublicationLink = Prisma.TeachingPublicationLinkModel
+/**
+ * Model TeachingMedia
+ * 
+ */
+export type TeachingMedia = Prisma.TeachingMediaModel
+/**
+ * Model BlogPost
+ * 
+ */
+export type BlogPost = Prisma.BlogPostModel

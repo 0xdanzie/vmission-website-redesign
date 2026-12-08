@@ -1,0 +1,31 @@
+-- CreateTable
+CREATE TABLE `blog_posts` (
+    `id` CHAR(36) NOT NULL,
+    `source_post_id` VARCHAR(191) NULL,
+    `slug` VARCHAR(191) NULL,
+    `title` VARCHAR(500) NOT NULL,
+    `published_date` DATETIME(3) NULL,
+    `author` VARCHAR(191) NULL,
+    `language` VARCHAR(100) NULL,
+    `category` VARCHAR(191) NULL,
+    `legacy_categories` JSON NULL,
+    `tags` JSON NULL,
+    `excerpt` LONGTEXT NULL,
+    `image` VARCHAR(1000) NULL,
+    `canonical_route` VARCHAR(1000) NULL,
+    `destination_type` VARCHAR(40) NULL,
+    `legacy_url` VARCHAR(1000) NULL,
+    `is_published` BOOLEAN NOT NULL DEFAULT false,
+    `sort_order` INTEGER NOT NULL DEFAULT 0,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
+
+    UNIQUE INDEX `blog_posts_source_post_id_key`(`source_post_id`),
+    UNIQUE INDEX `blog_posts_slug_key`(`slug`),
+    INDEX `blog_posts_is_published_published_date_idx`(`is_published`, `published_date`),
+    INDEX `blog_posts_category_is_published_idx`(`category`, `is_published`),
+    INDEX `blog_posts_language_is_published_idx`(`language`, `is_published`),
+    INDEX `blog_posts_destination_type_idx`(`destination_type`),
+    INDEX `blog_posts_is_published_sort_order_idx`(`is_published`, `sort_order`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
