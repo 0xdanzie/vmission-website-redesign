@@ -49,3 +49,10 @@ scratch/
 docs/archive/
 .vercel
 .env*
+
+# Prisma generated client
+/backend/src/generated/
+
+# Allow safe environment templates
+!.env.example
+!**/.env.example
