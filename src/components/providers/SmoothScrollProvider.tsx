@@ -43,8 +43,9 @@ export default function SmoothScrollProvider({ children }: SmoothScrollProviderP
         delete window.lenisInstance;
       }
 
-      // Register ScrollTrigger with GSAP
+      // Register ScrollTrigger with GSAP and ignore mobile URL-bar resize shifts
       gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.config({ ignoreMobileResize: true });
 
       // Initialize Lenis with cinematic, silky easing
       const lenis = new Lenis({

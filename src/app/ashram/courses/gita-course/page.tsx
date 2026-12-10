@@ -173,7 +173,7 @@ export default function GitaCoursePage() {
             </div>
             <div className={styles.enquiryActions}>
               <a
-                href="https://wa.me/919826959480"
+                href="https://wa.me/917000361938"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.btnPrimary}

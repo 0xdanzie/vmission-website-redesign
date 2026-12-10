@@ -167,7 +167,7 @@ const SCENE_CONFIG: Record<
   },
   'satsang': {
     icon: '🎙️',
-    title: 'Gyana Yagna & Daily Satsang',
+    title: 'Gyan Yagna & Daily Satsang',
     location: 'Discourses by Acharyas',
     palette: ['#FAF0E6', '#E9DAC5'],
     watermark: 'सत्संग सभा',

@@ -18,15 +18,16 @@ import { PUBLICATIONS, getPublicationDateValue } from '@/data/publications';
 import styles from './page.module.css';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const MARQUEE = [
+  'Atma Bodha',
+  'Drig Drushya Viveka',
   'Upanishads',
   'Bhagavad Gita',
   'Brahma Sutras',
   'Tattva Bodha',
   'Vivekachudamani',
-  'Atma Bodha',
-  'Drig Drushya Viveka',
 ];
 
 /** Splits copy into words so each one can be revealed on scroll. */
@@ -78,31 +79,8 @@ export default function HomePage() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
 
+    const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      /* ---------- Hero intro ---------- */
-      // First visit plays the entry overlay (≈1.7s desktop, ≈1.0s mobile); wait for it to clear.
-      const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
-      const introDelay = document.documentElement.classList.contains('vm-entry-seen')
-        ? 0.15
-        : isMobile
-        ? 0.95
-        : 1.5;
-      gsap.set('[data-hero-line] > span', { yPercent: 115 });
-      gsap.set('[data-hero-fade]', { opacity: 0, y: 26 });
-
-      gsap
-        .timeline({ delay: introDelay, defaults: { ease: 'expo.out' } })
-        .fromTo('[data-hero-img]', { scale: 1.18 }, { scale: 1, duration: 2.4, ease: 'power3.out' }, 0)
-        .to('[data-hero-line] > span', { yPercent: 0, duration: 1.4, stagger: 0.14 }, 0.1)
-        .to('[data-hero-fade]', { opacity: 1, y: 0, duration: 1.1, stagger: 0.08 }, 0.5);
-
-      /* ---------- Hero parallax ---------- */
-      gsap.to('[data-hero-img]', {
-        yPercent: 18,
-        ease: 'none',
-        scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom top', scrub: true },
-      });
-
       /* ---------- Image reveals (clip + zoom) ---------- */
       gsap.utils.toArray<HTMLElement>('[data-clip]').forEach((el) => {
         gsap.fromTo(
@@ -129,6 +107,28 @@ export default function HomePage() {
         );
       });
 
+      /* ---------- Ashram & Mission Hero-Style Diptych Scroll Reveal + Parallax ---------- */
+      const heroSection = root.querySelector<HTMLElement>('[data-hero]');
+      if (heroSection) {
+        gsap.set('[data-hero-line] > span', { yPercent: 115 });
+        gsap.set('[data-hero-fade]', { opacity: 0, y: 26 });
+
+        gsap
+          .timeline({
+            defaults: { ease: 'expo.out' },
+            scrollTrigger: { trigger: heroSection, start: 'top 88%', once: true },
+          })
+          .fromTo('[data-hero-img]', { scale: 1.12 }, { scale: 1, duration: 1.8, ease: 'power3.out' }, 0)
+          .to('[data-hero-line] > span', { yPercent: 0, duration: 1.25, stagger: 0.12 }, 0.08)
+          .to('[data-hero-fade]', { opacity: 1, y: 0, duration: 1.0, stagger: 0.08 }, 0.35);
+
+        gsap.to('[data-hero-img]', {
+          yPercent: 12,
+          ease: 'none',
+          scrollTrigger: { trigger: heroSection, start: 'top bottom', end: 'bottom top', scrub: true },
+        });
+      }
+
       /* ---------- Founder background parallax ---------- */
       gsap.fromTo(
         '[data-founder-bg]',
@@ -140,51 +140,64 @@ export default function HomePage() {
         }
       );
 
-      /* ---------- Scroll-linked word reveal for the lineage quote ---------- */
-      const quote = root.querySelector<HTMLElement>('[data-words]');
-      if (quote) {
-        gsap.fromTo(
-          quote.querySelectorAll('[data-word]'),
-          { opacity: 0.14 },
-          {
-            opacity: 1,
-            stagger: 0.12,
-            ease: 'none',
-            scrollTrigger: { trigger: quote, start: 'top 78%', end: 'bottom 55%', scrub: true },
-          }
-        );
-      }
+      /* ---------- Scroll-linked word reveal & entrance reveals (desktop vs mobile tuning) ---------- */
+      mm.add(
+        {
+          isDesktop: '(min-width: 768px)',
+          isMobile: '(max-width: 767px)',
+        },
+        (context) => {
+          const { isMobile } = context.conditions as { isDesktop: boolean; isMobile: boolean };
 
-      /* ---------- Generic reveals ---------- */
-      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 70, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 1.2,
-            ease: 'power4.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          const quote = root.querySelector<HTMLElement>('[data-words]');
+          if (quote) {
+            gsap.fromTo(
+              quote.querySelectorAll('[data-word]'),
+              { opacity: 0.14 },
+              {
+                opacity: 1,
+                stagger: 0.12,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: quote,
+                  start: isMobile ? 'top 86%' : 'top 78%',
+                  end: isMobile ? 'bottom 68%' : 'bottom 55%',
+                  scrub: isMobile ? 0.4 : true,
+                },
+              }
+            );
           }
-        );
-      });
 
-      /* ---------- Staggered groups ---------- */
-      gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach((group) => {
-        gsap.fromTo(
-          Array.from(group.children),
-          { y: 60, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 1.1,
-            stagger: 0.12,
-            ease: 'power4.out',
-            scrollTrigger: { trigger: group, start: 'top 85%', once: true },
-          }
-        );
-      });
+          gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+            gsap.fromTo(
+              el,
+              { y: isMobile ? 36 : 70, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: isMobile ? 0.9 : 1.2,
+                ease: 'power4.out',
+                scrollTrigger: { trigger: el, start: isMobile ? 'top 94%' : 'top 88%', once: true },
+              }
+            );
+          });
+
+          gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach((group) => {
+            gsap.fromTo(
+              Array.from(group.children),
+              { y: isMobile ? 32 : 60, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: isMobile ? 0.85 : 1.1,
+                stagger: isMobile ? 0.08 : 0.12,
+                ease: 'power4.out',
+                scrollTrigger: { trigger: group, start: isMobile ? 'top 92%' : 'top 85%', once: true },
+              }
+            );
+          });
+        }
+      );
 
       /* ---------- Rules that draw in ---------- */
       gsap.utils.toArray<HTMLElement>('[data-rule]').forEach((el) => {
@@ -201,14 +214,26 @@ export default function HomePage() {
       });
     }, root);
 
-    // Recalculate trigger positions once fonts and images have settled.
-    const refresh = () => ScrollTrigger.refresh();
+    // Recalculate trigger positions once fonts, entry overlay, and images have settled.
+    let active = true;
+    const refresh = () => {
+      if (!active) return;
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    };
     window.addEventListener('load', refresh);
-    const t = window.setTimeout(refresh, 400);
+    window.addEventListener('vm-entry-complete', refresh);
+    document.fonts?.ready?.then(refresh);
+    const t1 = window.setTimeout(refresh, 400);
+    const t2 = window.setTimeout(refresh, 1200);
 
     return () => {
+      active = false;
       window.removeEventListener('load', refresh);
-      window.clearTimeout(t);
+      window.removeEventListener('vm-entry-complete', refresh);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      mm.revert();
       ctx.revert();
     };
   }, []);
@@ -218,199 +243,93 @@ export default function HomePage() {
       <CinematicEntryOverlay />
 
       {/* ==================================================================
-          01 — ARRIVAL: ARCHITECTURAL DIPTYCH HERO (CONCEPT 4)
+          01 — SWAMI ATMANANDA SARASWATI (full-bleed hero, preserved scale)
           ================================================================== */}
-      <section className={styles.hero} data-hero>
-        <div className={styles.heroContainer}>
-          {/* Column 1: Left Content Panel */}
-          <div className={styles.heroContentColumn}>
-            <h1 className={styles.heroTitle}>
-              <span className={styles.lineMask} data-hero-line>
-                <span>Vedanta</span>
-              </span>
-              <span className={styles.lineMask} data-hero-line>
-                <span>Mission</span>
-              </span>
-            </h1>
-
-            <p className={styles.heroSanskrit} data-hero-fade>
-              सत्यं ज्ञानमनन्तं ब्रह्म
-            </p>
-
-            <p className={styles.heroDescription} data-hero-fade>
-              A residential Gurukula in Indore, Central India, dedicated to the systematic study of the Upanishads, Bhagavad Gita, and Brahma Sutras under the guidance of Poojya Swami Atmananda Saraswati.
-            </p>
-
-            <div className={`${styles.heroCtas} ${styles.heroCtasDesktop}`} data-hero-fade>
-              <Magnetic>
-                <Link href="/teachings" className={styles.btnPrimary} data-cursor-text="Listen">
-                  Explore the Teachings
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </Magnetic>
-              <Magnetic>
-                <Link href="/ashram" className={styles.btnGhost}>
-                  About the Ashram
-                </Link>
-              </Magnetic>
-            </div>
-          </div>
-
-          {/* Diptych Frame Group (Middle & Right Columns on Desktop, Stacked on Mobile) */}
-          <div className={styles.heroDiptych}>
-            {/* Column 2: Architectural Photograph (Owner's Portrait Photo) */}
-            <div className={styles.diptychFrameArch}>
-              <img
-                data-hero-img
-                src={getAssetPath('/images/vmission/hero/ashram-building-portrait.jpg')}
-                alt="Vedanta Ashram Indore with sacred white Shiva dome, golden Shiva emblem, saffron flag, and Hindi signage"
-                className={styles.imgArch}
-                loading="eager"
-              />
-            </div>
-
-            {/* Column 3: Community Photograph (Poojya Guruji & Monastics) */}
-            <div className={styles.diptychFrameCommunity}>
-              <img
-                data-hero-img
-                src={getAssetPath('/images/vmission/hero/ashram-community.png')}
-                alt="Poojya Swami Atmananda Saraswati with Ashram monastics and disciples"
-                className={styles.imgCommunity}
-                loading="eager"
-              />
-            </div>
-          </div>
-
-          {/* Mobile CTAs: Appears below the diptych photos on mobile, matching Concept 4 reference */}
-          <div className={`${styles.heroCtas} ${styles.heroCtasMobile}`} data-hero-fade>
-            <Magnetic>
-              <Link href="/teachings" className={styles.btnPrimary} data-cursor-text="Listen">
-                Explore the Teachings
-                <span aria-hidden="true">→</span>
-              </Link>
-            </Magnetic>
-            <Magnetic>
-              <Link href="/ashram" className={styles.btnGhost}>
-                About the Ashram
-              </Link>
-            </Magnetic>
-          </div>
+      <section id="acharya" className={styles.founder} data-founder>
+        <div className={styles.founderMedia}>
+          <img
+            data-founder-bg
+            src={getAssetPath('/images/vmission/acharyas/swami-atmananda-saraswati/founder-portrait.png')}
+            alt="Poojya Guruji Swami Atmananda Saraswati in natural Bhagwa robes beside the river"
+            className={styles.founderImg}
+            loading="eager"
+          />
+          <div className={styles.founderShade} />
         </div>
 
-        <div className={styles.marquee} aria-hidden="true">
-          <div className={styles.marqueeTrack}>
-            {[...MARQUEE, ...MARQUEE].map((item, i) => (
-              <span key={`${item}-${i}`}>
-                {item}
-                <i>◆</i>
-              </span>
-            ))}
+        <div className={`container ${styles.founderContainer}`}>
+          <div className={styles.founderCol}>
+            <span className={styles.eyebrowLight} data-reveal>Founding Acharya</span>
+            <h1 className={styles.founderName} data-reveal>
+              <span>Swami</span>
+              <br />
+              <span className={styles.founderNameAccent}>Atmananda</span>
+              <br />
+              <span>Saraswati</span>
+            </h1>
+            <div className={styles.honorific} data-reveal>
+              <span className={styles.devanagari}>पूज्य गुरुजी</span>
+              <span className={styles.honorificSep}>/</span>
+              <span>Poojya Guruji</span>
+            </div>
+            <p className={styles.founderBio} data-reveal>
+              Renowned scholar of Advaita Vedanta and founder of <strong>Vedanta Mission (1992)</strong>, dedicated to unfolding the traditional teachings of the Bhagavad Gita, Upanishads, and classical Vedantic texts through authentic Guru-shishya parampara in India and abroad.
+            </p>
+
+            <div className={styles.timeline} data-stagger>
+              <div className={styles.timelineItem}>
+                <span>1987</span>
+                <strong>Sanyas Deeksha</strong>
+              </div>
+              <div className={styles.timelineItem}>
+                <span>1992</span>
+                <strong>Vedanta Mission</strong>
+              </div>
+              <div className={styles.timelineItem}>
+                <span>1995</span>
+                <strong>Indore Gurukula</strong>
+              </div>
+            </div>
+
+            <div className={styles.actions} data-reveal>
+              <Magnetic>
+                <Link href="/acharyas/swami-atmananda-saraswati" className={styles.btnLight}>
+                  Meet Poojya Guruji <span aria-hidden="true">→</span>
+                </Link>
+              </Magnetic>
+              <Link href="/acharyas" className={styles.textLinkLight}>
+                Explore All Acharyas →
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ==================================================================
-          02 — THE PLACE
+          02 — ESSENTIAL TEACHINGS OF ADVAITA VEDANTA
           ================================================================== */}
-      <section className={styles.ashram}>
-        <div className="container">
-          <header className={styles.sectionHead}>
-            <span className={styles.eyebrow} data-reveal>Ashram Est. 1992 · Mandir Dedicated 1995</span>
+      <section id="essential-teachings" className={styles.teachingsSliderSection}>
+        <div className={styles.sliderContainer}>
+          <header className={styles.sectionHeadCenter}>
+            <span className={styles.eyebrow} data-reveal>Living Wisdom · Visual Exposition</span>
             <h2 className={styles.h2} data-reveal>
-              Shiv Mandir <em>&amp; Vedanta Ashram</em>
+              Essential Teachings <em>of Advaita Vedanta</em>
             </h2>
             <p className={styles.lead} data-reveal>
-              Nestled in Indore, Central India, Vedanta Ashram is a living residential Gurukula where full-time Brahmacharis and visiting seekers dedicate themselves to traditional Vedic study, daily worship, and contemplative silence.
+              A visual contemplation on the unbroken Guru Parampara, Upanishadic Mahavakyas, and the eternal vision of Non-duality.
             </p>
           </header>
 
-          <div className={styles.ashramGrid}>
-            <figure className={styles.landmark}>
-              <div className={styles.landmarkFrame} data-clip>
-                <img
-                  src={getAssetPath('/gangeshwar-dome-closeup.jpg')}
-                  alt="Shiv Mandir Monumental Shivling Dome at Vedanta Ashram"
-                  loading="lazy"
-                  style={{ objectFit: 'cover', objectPosition: 'center 20%' }}
-                />
-              </div>
-              <figcaption className={styles.caption}>
-                <strong>Shiv Mandir</strong>
-                <span>Towering white architectural emblem of contemplative stillness</span>
-              </figcaption>
-            </figure>
-
-            <div className={styles.ashramCol}>
-              <p className={styles.bodyLarge} data-reveal>
-                At the heart of the Ashram rises the unique white dome structure modeled as a monumental Shiva Linga, dedicated in 1995. It stands as a living testament to the primordial Guru, Lord Shiva, whose grace guides all sincere inquirers toward non-dual Self-knowledge.
-              </p>
-
-              <div className={styles.schedule} data-reveal>
-                <div className={styles.scheduleHead}>
-                  <h3>Daily Ashram Rhythm of Worship</h3>
-                  <span>Open Daily to All Seekers</span>
-                </div>
-                <div data-rule className={styles.rule} />
-                <ul className={styles.scheduleList}>
-                  <li className={styles.scheduleRow}>
-                    <div>
-                      <strong>Morning Vedic Abhishek &amp; Shiva Sahasranama</strong>
-                      <span>Traditional Bilva offerings, Stotram chanting, and morning prayers</span>
-                    </div>
-                  </li>
-                  <li className={styles.scheduleRow}>
-                    <div>
-                      <strong>Sandhya Aarti &amp; Silent Upanishadic Reflection</strong>
-                      <span>Evening lamp offering, Stotram singing, and contemplative meditation</span>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              <div className={styles.vignettes} data-stagger>
-                <div className={styles.vignette} data-cursor-text="View">
-                  <div className={styles.vignetteImg} data-zoom>
-                    <img
-                      src={getAssetPath('/images/vmission/ashram/sanctum-doors-threshold.jpg')}
-                      alt="Carved Teakwood Sanctum Doors"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h4>Mandir Entrance</h4>
-                  <span>Hand-carved teakwood sanctum entrance</span>
-                </div>
-                <div className={styles.vignette} data-cursor-text="View">
-                  <div className={styles.vignetteImg} data-zoom>
-                    <img
-                      src={getAssetPath('/images/vmission/worship/morning-aarti.jpg')}
-                      alt="Morning Aarti at Shiv Mandir"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h4>Morning Aarti</h4>
-                  <span>Daily Vedic chanting &amp; evening prayers</span>
-                </div>
-              </div>
-
-              <div className={styles.actions} data-reveal>
-                <Magnetic>
-                  <Link href="/ashram" className={styles.btnPrimary}>
-                    Plan Ashram Visit &amp; Darshan <span aria-hidden="true">→</span>
-                  </Link>
-                </Magnetic>
-                <Link href="/contact" className={styles.textLink}>
-                  Directions &amp; Campus Map →
-                </Link>
-              </div>
-            </div>
+          <div data-reveal>
+            <VedantaTeachingsSlider />
           </div>
         </div>
       </section>
 
       {/* ==================================================================
-          03 — THE VISION (dark)
+          03 — THE VISION OF ADVAITA VEDANTA (dark, scroll-reveal text preserved)
           ================================================================== */}
-      <section className={styles.lineage}>
+      <section id="vision" className={styles.lineage}>
         <div className="container">
           <div className={styles.lineageHead}>
             <span className={styles.eyebrowLight} data-reveal>Unbroken Guru-Shishya Parampara</span>
@@ -452,78 +371,15 @@ export default function HomePage() {
       </section>
 
       {/* ==================================================================
-          04 — THE FOUNDING ACHARYA (full-bleed)
+          04 — SYSTEMATIC SCRIPTURAL STUDY
           ================================================================== */}
-      <section className={styles.founder} data-founder>
-        <div className={styles.founderMedia}>
-          <img
-            data-founder-bg
-            src={getAssetPath('/images/vmission/acharyas/swami-atmananda-saraswati/founder-portrait.png')}
-            alt="Poojya Guruji Swami Atmananda Saraswati in natural Bhagwa robes beside the river"
-            className={styles.founderImg}
-            loading="lazy"
-          />
-          <div className={styles.founderShade} />
-        </div>
-
-        <div className={`container ${styles.founderContainer}`}>
-          <div className={styles.founderCol}>
-            <span className={styles.eyebrowLight} data-reveal>Founding Acharya</span>
-            <h2 className={styles.founderName} data-reveal>
-              Swami Atmananda
-              <br />
-              Saraswati
-            </h2>
-            <div className={styles.honorific} data-reveal>
-              <span className={styles.devanagari}>पूज्य गुरुजी</span>
-              <span className={styles.honorificSep}>/</span>
-              <span>Poojya Guruji</span>
-            </div>
-            <p className={styles.founderBio} data-reveal>
-              Renowned scholar of Advaita Vedanta and founder of <strong>Vedanta Mission (1992)</strong>, dedicated to unfolding the traditional teachings of the Bhagavad Gita, Upanishads, and classical Vedantic texts through authentic Guru-shishya parampara in India and abroad.
-            </p>
-
-            <div className={styles.timeline} data-stagger>
-              <div className={styles.timelineItem}>
-                <span>1987</span>
-                <strong>Sanyas Deeksha</strong>
-              </div>
-              <div className={styles.timelineItem}>
-                <span>1992</span>
-                <strong>Vedanta Mission</strong>
-              </div>
-              <div className={styles.timelineItem}>
-                <span>1995</span>
-                <strong>Indore Gurukula</strong>
-              </div>
-            </div>
-
-            <div className={styles.actions} data-reveal>
-              <Magnetic>
-                <Link href="/acharyas/swami-atmananda-saraswati" className={styles.btnLight}>
-                  Meet Poojya Guruji <span aria-hidden="true">→</span>
-                </Link>
-              </Magnetic>
-              <Link href="/teachings" className={styles.textLinkLight}>
-                Explore His Teachings →
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.provenance}>Ashram Archival Collection · Riverside Satsang</div>
-      </section>
-
-      {/* ==================================================================
-          05 — JNANA GANGA (teachings)
-          ================================================================== */}
-      <section className={styles.teachings}>
+      <section id="scriptural-study" className={styles.teachings}>
         <div className="container">
           <header className={styles.sectionHead}>
-            <span className={styles.eyebrow} data-reveal>Jnana Ganga · The Repository of Wisdom</span>
+            <span className={styles.eyebrow} data-reveal>Repository of Scriptural Wisdom</span>
             <h2 className={styles.h2} data-reveal>Systematic Scriptural Study</h2>
             <p className={styles.lead} data-reveal>
-              Poojya Guruji&apos;s four decades of sadhana culminate in the systematic, verse-by-verse unfolding of the Prasthanatraya. Explore the verified discourses cataloged within the Jnana Ganga archive.
+              Poojya Guruji&apos;s four decades of sadhana culminate in the systematic, verse-by-verse unfolding of the Prasthanatraya. Explore the verified discourses cataloged within our teachings archive.
             </p>
           </header>
 
@@ -563,7 +419,7 @@ export default function HomePage() {
           </div>
 
           <div className={styles.audioHead} data-reveal>
-            <h3>Recent Discourses in Jnana Ganga</h3>
+            <h3>Recent Discourses</h3>
             <Link href="/teachings" className={styles.textLink}>
               View All Discourses &amp; Playlists →
             </Link>
@@ -578,30 +434,102 @@ export default function HomePage() {
       </section>
 
       {/* ==================================================================
-          05B — ESSENTIAL VEDANTA TEACHINGS (Cinematic Visual Slider)
+          05 — VEDANTA ASHRAM & MISSION (Original Dark Architectural Diptych)
           ================================================================== */}
-      <section className={styles.teachingsSliderSection}>
-        <div className={styles.sliderContainer}>
-          <header className={styles.sectionHeadCenter}>
-            <span className={styles.eyebrow} data-reveal>Living Wisdom · Visual Exposition</span>
-            <h2 className={styles.h2} data-reveal>
-              Essential Teachings <em>of Advaita Vedanta</em>
+      <section id="ashram-mission" className={styles.hero} data-hero>
+        <div className={styles.heroContainer}>
+          {/* Column 1: Left Content Panel */}
+          <div className={styles.heroContentColumn}>
+            <h2 className={styles.heroTitle}>
+              <span className={styles.lineMask} data-hero-line>
+                <span>Vedanta</span>
+              </span>
+              <span className={styles.lineMask} data-hero-line>
+                <span>Ashram &amp;</span>
+              </span>
+              <span className={styles.lineMask} data-hero-line>
+                <span>Mission</span>
+              </span>
             </h2>
-            <p className={styles.lead} data-reveal>
-              A visual contemplation on the unbroken Guru Parampara, Upanishadic Mahavakyas, and the eternal vision of Non-duality.
-            </p>
-          </header>
 
-          <div data-reveal>
-            <VedantaTeachingsSlider />
+            <p className={styles.heroSanskrit} data-hero-fade>
+              सत्यं ज्ञानमनन्तं ब्रह्म
+            </p>
+
+            <p className={styles.heroDescription} data-hero-fade>
+              A residential Gurukula and a spiritual educational mission dedicated to the systematic study and sharing of Advaita Vedanta under the guidance of Poojya Swami Atmananda Saraswati.
+            </p>
+
+            <div className={`${styles.heroCtas} ${styles.heroCtasDesktop}`} data-hero-fade>
+              <Magnetic>
+                <Link href="/ashram" className={styles.btnPrimary} data-cursor-text="Visit">
+                  Explore the Ashram
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <Link href="/about" className={styles.btnGhost}>
+                  Discover the Mission
+                </Link>
+              </Magnetic>
+            </div>
+          </div>
+
+          {/* Diptych Frame Group (Middle & Right Columns on Desktop, Stacked on Mobile) */}
+          <div className={styles.heroDiptych}>
+            <div className={styles.diptychFrameArch}>
+              <img
+                data-hero-img
+                src={getAssetPath('/images/vmission/hero/ashram-building-portrait.jpg')}
+                alt="Vedanta Ashram Indore with sacred white Shiva dome, golden Shiva emblem, saffron flag, and Hindi signage"
+                className={styles.imgArch}
+                loading="lazy"
+              />
+            </div>
+
+            <div className={styles.diptychFrameCommunity}>
+              <img
+                data-hero-img
+                src={getAssetPath('/images/vmission/hero/ashram-community.png')}
+                alt="Poojya Swami Atmananda Saraswati with Ashram monastics and disciples"
+                className={styles.imgCommunity}
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          {/* Mobile CTAs */}
+          <div className={`${styles.heroCtas} ${styles.heroCtasMobile}`} data-hero-fade>
+            <Magnetic>
+              <Link href="/ashram" className={styles.btnPrimary} data-cursor-text="Visit">
+                Explore the Ashram
+                <span aria-hidden="true">→</span>
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <Link href="/about" className={styles.btnGhost}>
+                Discover the Mission
+              </Link>
+            </Magnetic>
+          </div>
+        </div>
+
+        <div className={styles.marquee} aria-hidden="true">
+          <div className={styles.marqueeTrack}>
+            {[...MARQUEE, ...MARQUEE].map((item, i) => (
+              <span key={`${item}-${i}`}>
+                {item}
+                <i>◆</i>
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ==================================================================
-          06 — LITERARY HERITAGE
+          06 — PUBLICATIONS — MONTHLY EZINES ETC.
           ================================================================== */}
-      <section className={styles.publications}>
+      <section id="publications" className={styles.publications}>
         <div className="container">
           <header className={styles.sectionHeadCenter}>
             <span className={styles.eyebrow} data-reveal>Free Digital Literature</span>
@@ -619,7 +547,7 @@ export default function HomePage() {
               return (
                 <TiltCard className={styles.pubCard}>
                   <div className={styles.coverContainer}>
-                    <span className={styles.coverBadge}>English &amp; Hindi · Continuous since 2000</span>
+                    <span className={styles.coverBadge}>English · Continuous since 2000</span>
                     <div className={styles.coverFrame}>
                       {coverSrc ? (
                         <img
@@ -688,7 +616,7 @@ export default function HomePage() {
               return (
                 <TiltCard className={styles.pubCard}>
                   <div className={styles.coverContainer}>
-                    <span className={styles.coverBadge}>Hindi &amp; Gujarati · Monthly Edition</span>
+                    <span className={styles.coverBadge}>Hindi · Monthly Edition</span>
                     <div className={styles.coverFrame}>
                       {coverSrc ? (
                         <img
@@ -702,7 +630,7 @@ export default function HomePage() {
                           <div className={styles.coverBody}>
                             <div className={styles.coverEmblemDark}>वेदान्त</div>
                             <h4>VEDANTA PIYUSH</h4>
-                            <p>Spiritual Reflections in Regional Languages</p>
+                            <p>Spiritual Reflections in Hindi</p>
                           </div>
                         </div>
                       )}
@@ -715,7 +643,7 @@ export default function HomePage() {
                     </p>
                     <p>
                       {latestPiyush.description ||
-                        'A dedicated regional language monthly publication offering lucid elucidations of Sanskrit verses, traditional Stotrams, and practical sadhana guidance for regional seekers.'}
+                        'A dedicated Hindi monthly publication offering lucid elucidations of Sanskrit verses, traditional Stotrams, and practical sadhana guidance for seekers.'}
                     </p>
                     <div className={styles.pubMeta}>
                       <span>150+ Issues Archived</span>
@@ -756,17 +684,17 @@ export default function HomePage() {
       </section>
 
       {/* ==================================================================
-          07 — RETREATS & SATSANG
+          07 — NEWS — RETREATS & DISCOURSES
           ================================================================== */}
-      <section className={styles.events}>
+      <section id="news-retreats" className={styles.events}>
         <div className="container">
           <header className={styles.sectionHeadCenter}>
             <span className={styles.eyebrow} data-reveal>Satsang &amp; Camps</span>
             <h2 className={styles.h2} data-reveal>
-              Residential Retreats <em>&amp; Yagnas</em>
+              Residential Retreats <em>&amp; Gyan Yagna</em>
             </h2>
             <p className={styles.lead} data-reveal>
-              Participate in intensive scripture study camps, Gyana Yagnas, and annual festival celebrations at Vedanta Ashram, Indore.
+              Participate in intensive scripture study camps, Gyan Yagna, and annual festival celebrations at Vedanta Ashram, Indore.
             </p>
           </header>
 
@@ -785,9 +713,9 @@ export default function HomePage() {
       </section>
 
       {/* ==================================================================
-          08 — SEVA
+          08 — SUPPORT SECTION
           ================================================================== */}
-      <section className={styles.seva}>
+      <section id="support" className={styles.seva}>
         <div className="container">
           <div className={styles.sevaInner}>
             <p className={styles.sevaKicker} data-reveal>SEVA &amp; SUPPORT</p>
@@ -810,7 +738,7 @@ export default function HomePage() {
               </div>
             </div>
             <p className={styles.sevaTrust} data-reveal>
-              Administered through registered <strong>Vedanta Parmarthic Sewa Trust</strong> · Eligible for 80-G Income Tax Exemption
+              Administered through registered <strong>Vedanta Parmarthic Sewa Trust, Indore</strong> · Eligible for 80-G Income Tax Exemption
             </p>
           </div>
         </div>

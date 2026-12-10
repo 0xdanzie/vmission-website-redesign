@@ -48,6 +48,15 @@ export default function ScrollMotion() {
       );
 
       sections.forEach((sec) => {
+        // Leave sections whose children are animated by GSAP ScrollTrigger visible so transforms/opacity don't conflict
+        if (
+          sec.hasAttribute('data-hero') ||
+          sec.hasAttribute('data-founder') ||
+          sec.querySelector('[data-reveal], [data-stagger], [data-words], [data-hero], [data-founder]')
+        ) {
+          sec.setAttribute('data-vm-reveal', 'visible');
+          return;
+        }
         // Exclude elements already in view above the fold to prevent initial flash
         const rect = sec.getBoundingClientRect();
         if (rect.top < windowHeight * 0.9) {

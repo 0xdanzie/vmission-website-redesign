@@ -21,13 +21,17 @@
   background: var(--dr-ink);
   color: var(--dr-paper);
   transform: translateX(100%);
-  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.55s ease;
   box-shadow: -30px 0 60px -30px rgba(0, 0, 0, 0.6);
   overflow: hidden;
 }
 
 .drawer.open {
   transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .drawer h1,
@@ -148,15 +152,22 @@
   text-align: left;
   text-decoration: none;
   cursor: pointer;
+  touch-action: manipulation;
   transition: color 0.25s ease, padding-left 0.35s ease;
 }
 
-.navLink:hover,
 .navLink:focus-visible,
-.accordionToggle:hover,
 .accordionToggle:focus-visible {
   color: var(--dr-accent);
   padding-left: 1.85rem;
+}
+
+@media (hover: hover) {
+  .navLink:hover,
+  .accordionToggle:hover {
+    color: var(--dr-accent);
+    padding-left: 1.85rem;
+  }
 }
 
 .navLink.active {
@@ -169,6 +180,74 @@
   height: 8px;
   border-radius: 50%;
   background: var(--dr-accent);
+}
+
+.accordionRow {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid var(--dr-line);
+}
+
+.accordionParentLink {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 1rem 0.75rem 1rem 1.5rem;
+  color: var(--dr-paper);
+  font-family: 'Inter Tight', var(--font-ui, sans-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.25s ease, padding-left 0.35s ease;
+}
+
+.accordionParentLink.active {
+  color: var(--dr-accent);
+}
+
+.accordionChevronBtn {
+  flex-shrink: 0;
+  width: 56px;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-left: 1px solid rgba(244, 241, 234, 0.08);
+  color: var(--dr-paper);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.accordionParentLink:focus-visible {
+  color: var(--dr-accent);
+  padding-left: 1.85rem;
+}
+
+.accordionChevronBtn:focus-visible {
+  color: var(--dr-accent);
+  background: rgba(244, 241, 234, 0.05);
+}
+
+@media (hover: hover) {
+  .accordionParentLink:hover {
+    color: var(--dr-accent);
+    padding-left: 1.85rem;
+  }
+
+  .accordionChevronBtn:hover {
+    color: var(--dr-accent);
+    background: rgba(244, 241, 234, 0.05);
+  }
 }
 
 .accordionItem {
@@ -204,6 +283,7 @@
   color: var(--dr-mute);
   text-decoration: none;
   position: relative;
+  touch-action: manipulation;
   transition: color 0.25s ease;
 }
 

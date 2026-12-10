@@ -22,15 +22,21 @@ export default function MobileDrawer({ open, onClose, pathname }: Props) {
   const [aboutOpen, setAboutOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
 
-  // Lock body scroll when open
+  // Lock body scroll and pause Lenis when open
   useEffect(() => {
+    const win = window as Window & {
+      lenisInstance?: { stop?: () => void; start?: () => void };
+    };
     if (open) {
       document.body.style.overflow = 'hidden';
+      win.lenisInstance?.stop?.();
     } else {
       document.body.style.overflow = '';
+      win.lenisInstance?.start?.();
     }
     return () => {
       document.body.style.overflow = '';
+      win.lenisInstance?.start?.();
     };
   }, [open]);
 
@@ -63,6 +69,7 @@ export default function MobileDrawer({ open, onClose, pathname }: Props) {
         className={`${styles.drawer} ${open ? styles.open : ''}`}
         role="dialog"
         aria-modal="true"
+        aria-hidden={!open}
         aria-label="Mobile Navigation Menu"
         data-lenis-prevent
       >
@@ -105,24 +112,33 @@ export default function MobileDrawer({ open, onClose, pathname }: Props) {
 
             {/* 1. ASHRAM */}
             <li className={styles.accordionItem}>
-              <button
-                type="button"
-                className={`${styles.accordionToggle} ${ashramOpen ? styles.openToggle : ''}`}
-                onClick={() => setAshramOpen(!ashramOpen)}
-                aria-expanded={ashramOpen}
-              >
-                <span>Ashram</span>
-                <svg
-                  className={`${styles.toggleCaret} ${ashramOpen ? styles.caretRotated : ''}`}
-                  width="12"
-                  height="7"
-                  viewBox="0 0 12 7"
-                  fill="none"
-                  aria-hidden="true"
+              <div className={styles.accordionRow}>
+                <Link
+                  href="/ashram"
+                  className={`${styles.accordionParentLink} ${pathname?.startsWith('/ashram') ? styles.active : ''} ${ashramOpen ? styles.openToggle : ''}`}
+                  onClick={onClose}
                 >
-                  <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
-                </svg>
-              </button>
+                  Ashram
+                </Link>
+                <button
+                  type="button"
+                  className={`${styles.accordionChevronBtn} ${ashramOpen ? styles.openToggle : ''}`}
+                  onClick={() => setAshramOpen(!ashramOpen)}
+                  aria-expanded={ashramOpen}
+                  aria-label="Toggle Ashram submenu"
+                >
+                  <svg
+                    className={`${styles.toggleCaret} ${ashramOpen ? styles.caretRotated : ''}`}
+                    width="12"
+                    height="7"
+                    viewBox="0 0 12 7"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+                  </svg>
+                </button>
+              </div>
               {ashramOpen && (
                 <ul className={styles.subList}>
                   <li>
@@ -166,24 +182,33 @@ export default function MobileDrawer({ open, onClose, pathname }: Props) {
 
             {/* 2. TEACHINGS */}
             <li className={styles.accordionItem}>
-              <button
-                type="button"
-                className={`${styles.accordionToggle} ${teachingsOpen ? styles.openToggle : ''}`}
-                onClick={() => setTeachingsOpen(!teachingsOpen)}
-                aria-expanded={teachingsOpen}
-              >
-                <span>Teachings</span>
-                <svg
-                  className={`${styles.toggleCaret} ${teachingsOpen ? styles.caretRotated : ''}`}
-                  width="12"
-                  height="7"
-                  viewBox="0 0 12 7"
-                  fill="none"
-                  aria-hidden="true"
+              <div className={styles.accordionRow}>
+                <Link
+                  href="/teachings"
+                  className={`${styles.accordionParentLink} ${pathname?.startsWith('/teachings') ? styles.active : ''} ${teachingsOpen ? styles.openToggle : ''}`}
+                  onClick={onClose}
                 >
-                  <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
-                </svg>
-              </button>
+                  Teachings
+                </Link>
+                <button
+                  type="button"
+                  className={`${styles.accordionChevronBtn} ${teachingsOpen ? styles.openToggle : ''}`}
+                  onClick={() => setTeachingsOpen(!teachingsOpen)}
+                  aria-expanded={teachingsOpen}
+                  aria-label="Toggle Teachings submenu"
+                >
+                  <svg
+                    className={`${styles.toggleCaret} ${teachingsOpen ? styles.caretRotated : ''}`}
+                    width="12"
+                    height="7"
+                    viewBox="0 0 12 7"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+                  </svg>
+                </button>
+              </div>
               {teachingsOpen && (
                 <ul className={styles.subList}>
                   <li>
@@ -212,24 +237,33 @@ export default function MobileDrawer({ open, onClose, pathname }: Props) {
 
             {/* 3. PUBLICATIONS */}
             <li className={styles.accordionItem}>
-              <button
-                type="button"
-                className={`${styles.accordionToggle} ${pubsOpen ? styles.openToggle : ''}`}
-                onClick={() => setPubsOpen(!pubsOpen)}
-                aria-expanded={pubsOpen}
-              >
-                <span>Publications</span>
-                <svg
-                  className={`${styles.toggleCaret} ${pubsOpen ? styles.caretRotated : ''}`}
-                  width="12"
-                  height="7"
-                  viewBox="0 0 12 7"
-                  fill="none"
-                  aria-hidden="true"
+              <div className={styles.accordionRow}>
+                <Link
+                  href="/publications"
+                  className={`${styles.accordionParentLink} ${pathname?.startsWith('/publications') ? styles.active : ''} ${pubsOpen ? styles.openToggle : ''}`}
+                  onClick={onClose}
                 >
-                  <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
-                </svg>
-              </button>
+                  Publications
+                </Link>
+                <button
+                  type="button"
+                  className={`${styles.accordionChevronBtn} ${pubsOpen ? styles.openToggle : ''}`}
+                  onClick={() => setPubsOpen(!pubsOpen)}
+                  aria-expanded={pubsOpen}
+                  aria-label="Toggle Publications submenu"
+                >
+                  <svg
+                    className={`${styles.toggleCaret} ${pubsOpen ? styles.caretRotated : ''}`}
+                    width="12"
+                    height="7"
+                    viewBox="0 0 12 7"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+                  </svg>
+                </button>
+              </div>
               {pubsOpen && (
                 <ul className={styles.subList}>
                   {/* Nested E-Books Grouping */}
@@ -277,7 +311,7 @@ export default function MobileDrawer({ open, onClose, pathname }: Props) {
                   </li>
                   <li>
                     <Link href="/publications?type=Vedanta+Piyush" className={styles.subLink} onClick={onClose}>
-                      Vedanta Piyush (Hindi/Gujarati)
+                      Vedanta Piyush (Hindi)
                     </Link>
                   </li>
                 </ul>
@@ -286,24 +320,33 @@ export default function MobileDrawer({ open, onClose, pathname }: Props) {
 
             {/* 4. COURSES */}
             <li className={styles.accordionItem}>
-              <button
-                type="button"
-                className={`${styles.accordionToggle} ${coursesOpen ? styles.openToggle : ''}`}
-                onClick={() => setCoursesOpen(!coursesOpen)}
-                aria-expanded={coursesOpen}
-              >
-                <span>Courses</span>
-                <svg
-                  className={`${styles.toggleCaret} ${coursesOpen ? styles.caretRotated : ''}`}
-                  width="12"
-                  height="7"
-                  viewBox="0 0 12 7"
-                  fill="none"
-                  aria-hidden="true"
+              <div className={styles.accordionRow}>
+                <Link
+                  href="/courses"
+                  className={`${styles.accordionParentLink} ${pathname?.startsWith('/courses') ? styles.active : ''} ${coursesOpen ? styles.openToggle : ''}`}
+                  onClick={onClose}
                 >
-                  <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
-                </svg>
-              </button>
+                  Courses
+                </Link>
+                <button
+                  type="button"
+                  className={`${styles.accordionChevronBtn} ${coursesOpen ? styles.openToggle : ''}`}
+                  onClick={() => setCoursesOpen(!coursesOpen)}
+                  aria-expanded={coursesOpen}
+                  aria-label="Toggle Courses submenu"
+                >
+                  <svg
+                    className={`${styles.toggleCaret} ${coursesOpen ? styles.caretRotated : ''}`}
+                    width="12"
+                    height="7"
+                    viewBox="0 0 12 7"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+                  </svg>
+                </button>
+              </div>
               {coursesOpen && (
                 <ul className={styles.subList}>
                   <li>
@@ -342,24 +385,33 @@ export default function MobileDrawer({ open, onClose, pathname }: Props) {
 
             {/* 5. PROGRAMS */}
             <li className={styles.accordionItem}>
-              <button
-                type="button"
-                className={`${styles.accordionToggle} ${programsOpen ? styles.openToggle : ''}`}
-                onClick={() => setProgramsOpen(!programsOpen)}
-                aria-expanded={programsOpen}
-              >
-                <span>Programs</span>
-                <svg
-                  className={`${styles.toggleCaret} ${programsOpen ? styles.caretRotated : ''}`}
-                  width="12"
-                  height="7"
-                  viewBox="0 0 12 7"
-                  fill="none"
-                  aria-hidden="true"
+              <div className={styles.accordionRow}>
+                <Link
+                  href="/events"
+                  className={`${styles.accordionParentLink} ${pathname?.startsWith('/events') ? styles.active : ''} ${programsOpen ? styles.openToggle : ''}`}
+                  onClick={onClose}
                 >
-                  <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
-                </svg>
-              </button>
+                  Programs
+                </Link>
+                <button
+                  type="button"
+                  className={`${styles.accordionChevronBtn} ${programsOpen ? styles.openToggle : ''}`}
+                  onClick={() => setProgramsOpen(!programsOpen)}
+                  aria-expanded={programsOpen}
+                  aria-label="Toggle Programs submenu"
+                >
+                  <svg
+                    className={`${styles.toggleCaret} ${programsOpen ? styles.caretRotated : ''}`}
+                    width="12"
+                    height="7"
+                    viewBox="0 0 12 7"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+                  </svg>
+                </button>
+              </div>
               {programsOpen && (
                 <ul className={styles.subList}>
                   <li>
@@ -388,24 +440,33 @@ export default function MobileDrawer({ open, onClose, pathname }: Props) {
 
             {/* 6. ABOUT */}
             <li className={styles.accordionItem}>
-              <button
-                type="button"
-                className={`${styles.accordionToggle} ${aboutOpen ? styles.openToggle : ''}`}
-                onClick={() => setAboutOpen(!aboutOpen)}
-                aria-expanded={aboutOpen}
-              >
-                <span>About</span>
-                <svg
-                  className={`${styles.toggleCaret} ${aboutOpen ? styles.caretRotated : ''}`}
-                  width="12"
-                  height="7"
-                  viewBox="0 0 12 7"
-                  fill="none"
-                  aria-hidden="true"
+              <div className={styles.accordionRow}>
+                <Link
+                  href="/about"
+                  className={`${styles.accordionParentLink} ${pathname?.startsWith('/about') ? styles.active : ''} ${aboutOpen ? styles.openToggle : ''}`}
+                  onClick={onClose}
                 >
-                  <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
-                </svg>
-              </button>
+                  About
+                </Link>
+                <button
+                  type="button"
+                  className={`${styles.accordionChevronBtn} ${aboutOpen ? styles.openToggle : ''}`}
+                  onClick={() => setAboutOpen(!aboutOpen)}
+                  aria-expanded={aboutOpen}
+                  aria-label="Toggle About submenu"
+                >
+                  <svg
+                    className={`${styles.toggleCaret} ${aboutOpen ? styles.caretRotated : ''}`}
+                    width="12"
+                    height="7"
+                    viewBox="0 0 12 7"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+                  </svg>
+                </button>
+              </div>
               {aboutOpen && (
                 <ul className={styles.subList}>
                   <li>
@@ -439,24 +500,33 @@ export default function MobileDrawer({ open, onClose, pathname }: Props) {
 
             {/* 7. CONTACT */}
             <li className={styles.accordionItem}>
-              <button
-                type="button"
-                className={`${styles.accordionToggle} ${contactOpen ? styles.openToggle : ''}`}
-                onClick={() => setContactOpen(!contactOpen)}
-                aria-expanded={contactOpen}
-              >
-                <span>Contact</span>
-                <svg
-                  className={`${styles.toggleCaret} ${contactOpen ? styles.caretRotated : ''}`}
-                  width="12"
-                  height="7"
-                  viewBox="0 0 12 7"
-                  fill="none"
-                  aria-hidden="true"
+              <div className={styles.accordionRow}>
+                <Link
+                  href="/contact"
+                  className={`${styles.accordionParentLink} ${pathname?.startsWith('/contact') ? styles.active : ''} ${contactOpen ? styles.openToggle : ''}`}
+                  onClick={onClose}
                 >
-                  <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
-                </svg>
-              </button>
+                  Contact
+                </Link>
+                <button
+                  type="button"
+                  className={`${styles.accordionChevronBtn} ${contactOpen ? styles.openToggle : ''}`}
+                  onClick={() => setContactOpen(!contactOpen)}
+                  aria-expanded={contactOpen}
+                  aria-label="Toggle Contact submenu"
+                >
+                  <svg
+                    className={`${styles.toggleCaret} ${contactOpen ? styles.caretRotated : ''}`}
+                    width="12"
+                    height="7"
+                    viewBox="0 0 12 7"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path d="M1 1L6 6L11 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+                  </svg>
+                </button>
+              </div>
               {contactOpen && (
                 <ul className={styles.subList}>
                   <li>
@@ -466,13 +536,13 @@ export default function MobileDrawer({ open, onClose, pathname }: Props) {
                   </li>
                   <li>
                     <a
-                      href="https://wa.me/919826959480"
+                      href="https://wa.me/917000361938"
                       className={styles.subLink}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={onClose}
                     >
-                      WhatsApp Direct (+91 98269 59480)
+                      WhatsApp Direct (+91 7000361938)
                     </a>
                   </li>
                   <li>
@@ -503,7 +573,7 @@ export default function MobileDrawer({ open, onClose, pathname }: Props) {
 
           <div className={styles.quickContactLinks}>
             <a
-              href="https://wa.me/919826959480"
+              href="https://wa.me/917000361938"
               className={styles.contactChip}
               target="_blank"
               rel="noopener noreferrer"

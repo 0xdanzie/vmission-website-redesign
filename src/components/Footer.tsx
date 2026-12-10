@@ -10,8 +10,8 @@ export default function Footer() {
   const pathname = usePathname();
   const year = new Date().getFullYear();
 
-  // Hide public footer in /admin routes
-  if (pathname?.startsWith('/admin')) return null;
+  // Hide public footer in /admin or /cms routes
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/cms')) return null;
 
   return (
     <footer className={styles.footer} role="contentinfo">
@@ -75,12 +75,12 @@ export default function Footer() {
             </nav>
           </div>
 
-          {/* Column 3: Registered Charitable Trusts */}
+          {/* Column 3: Registered Charitable Trust */}
           <div className={styles.trustCol}>
-            <h3 className={styles.colHeading}>Governing Trusts</h3>
+            <h3 className={styles.colHeading}>Governing Trust</h3>
             
             <div className={styles.trustItem}>
-              <h4 className={styles.trustName}>Vedanta Parmarthic Sewa Trust</h4>
+              <h4 className={styles.trustName}>Vedanta Parmarthic Sewa Trust, Indore</h4>
               <p className={styles.trustDetail}>
                 Registered Public Charitable Trust<br />
                 Indore, Madhya Pradesh
@@ -88,22 +88,6 @@ export default function Footer() {
               <div className={styles.taxPill}>
                 <span>✓ 80-G Tax Exemption Available</span>
               </div>
-            </div>
-
-            <div className={styles.trustItem}>
-              <h4 className={styles.trustName}>Ishwara Charitable Trust</h4>
-              <p className={styles.trustDetail}>
-                Registered Public Charitable Trust<br />
-                Mumbai, Maharashtra
-              </p>
-            </div>
-
-            <div className={styles.trustItem}>
-              <h4 className={styles.trustName}>Ancient Indian Culture Trust</h4>
-              <p className={styles.trustDetail}>
-                Registered Public Cultural Trust<br />
-                Mumbai, Maharashtra
-              </p>
             </div>
           </div>
 
@@ -116,7 +100,7 @@ export default function Footer() {
             </Link>
 
             <a
-              href="https://wa.me/919826959480"
+              href="https://wa.me/917000361938"
               className={styles.btnFooterWhatsApp}
               target="_blank"
               rel="noopener noreferrer"
@@ -127,10 +111,10 @@ export default function Footer() {
             <div className={styles.pubFeatureBox}>
               <div className={styles.pubFeatureTitle}>Monthly Publications</div>
               <Link href="/publications" className={styles.pubFeatureLink}>
-                Vedanta Sandesh (English / Hindi) →
+                Vedanta Sandesh (English) →
               </Link>
               <Link href="/publications" className={styles.pubFeatureLink}>
-                Vedanta Piyush (Hindi / Gujarati) →
+                Vedanta Piyush (Hindi) →
               </Link>
             </div>
 

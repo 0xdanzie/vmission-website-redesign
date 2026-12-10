@@ -197,7 +197,7 @@ export default function EventsPage() {
       {
         id: 'epoch-2024-2025',
         yearWatermark: '2024–2025',
-        label: '2024 – 2025 Gyana Yagnas & Ashram Camps',
+        label: '2024 – 2025 Gyan Yagna & Ashram Camps',
         sublabel: 'Spiritual Discourses & Intensive Study Sessions',
         events: e2024_2025,
         visualInterruption: {
@@ -211,7 +211,7 @@ export default function EventsPage() {
         id: 'epoch-2021-2023',
         yearWatermark: '2021–2023',
         label: '2021 – 2023 National Assemblies',
-        sublabel: 'Yagnas & Discourse Series Across Indian Centers',
+        sublabel: 'Gyan Yagna & Discourse Series Across Indian Centers',
         events: e2021_2023,
         visualInterruption: {
           src: '/images/vmission/events/rotary-club-mumbai-talk.jpg',
@@ -446,7 +446,7 @@ export default function EventsPage() {
             <h2 id="archive-title" className={styles.h2}>Thirty-Six Years of Continuous Gatherings</h2>
             <div className={styles.rule} data-rule />
             <p className={styles.lead}>
-              From the initial Gyana Yagnas of 1990 through national study camps and international Vedanta conferences, explore the unbroken historical footprints of Poojya Guruji Swami Atmananda Saraswati and the Acharyas of Vedanta Mission.
+              From the initial Gyan Yagna of 1990 through national study camps and international Vedanta conferences, explore the unbroken historical footprints of Poojya Guruji Swami Atmananda Saraswati and the Acharyas of Vedanta Mission.
             </p>
             <div className={styles.metrics}>
               <div className={styles.metric}>

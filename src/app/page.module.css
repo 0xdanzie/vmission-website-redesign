@@ -234,7 +234,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: calc(var(--nav-height, 76px) + 1.25rem);
+  padding-top: clamp(4rem, 7vw, 6rem);
   color: var(--paper);
   background: radial-gradient(circle at 60% 30%, #1e1814 0%, #0d0a08 85%);
   overflow: hidden;
@@ -264,13 +264,14 @@
 }
 
 .home h1.heroTitle,
+.home h2.heroTitle,
 .heroTitle {
   font-family: var(--tight);
   font-weight: 700;
-  font-size: clamp(4.4rem, 6.6vw, 7.6rem);
-  line-height: 0.88;
+  font-size: clamp(3.5rem, 5.75vw, 6.6rem);
+  line-height: 0.91;
   letter-spacing: -0.045em;
-  margin: 0 0 clamp(1.2rem, 2vh, 1.6rem);
+  margin: 0 0 clamp(1.1rem, 2vh, 1.5rem);
   color: var(--vm-brand-orange, #C96622) !important;
 }
 
@@ -760,6 +761,10 @@
 
 .founderCol {
   max-width: 620px;
+}
+
+.founderNameAccent {
+  color: var(--vm-brand-orange, #C96622);
 }
 
 .founderName {

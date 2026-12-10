@@ -35,7 +35,7 @@ const ENQUIRY_PATHWAYS: PathwayItem[] = [
     topicValue: 'Events and Programmes',
     number: '02',
     title: 'Gather',
-    desc: 'Inquiries regarding forthcoming Gyana Yagnas, spiritual retreats, youth workshops, and Ashram assemblies.',
+    desc: 'Inquiries regarding forthcoming Gyan Yagna, spiritual retreats, youth workshops, and Ashram assemblies.',
   },
   {
     id: 'publications',
@@ -324,11 +324,11 @@ export default function ContactPage() {
 
                 {/* WhatsApp */}
                 <a
-                  href="https://wa.me/919826959480"
+                  href="https://wa.me/917000361938"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.channelItem}
-                  aria-label="Message Ashram on WhatsApp at +91 98269 59480"
+                  aria-label="Message Ashram on WhatsApp at +91 7000361938"
                 >
                   <div className={styles.channelIconWrap}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -340,7 +340,7 @@ export default function ContactPage() {
                       <span className={styles.channelLabel}>WhatsApp Direct</span>
                       <span className={styles.channelBadge}>Fastest Response</span>
                     </div>
-                    <span className={styles.channelValue}>+91 98269 59480</span>
+                    <span className={styles.channelValue}>+91 7000361938</span>
                     <p className={styles.channelDesc}>Direct messaging for urgent enquiries and seva guidance</p>
                   </div>
                 </a>

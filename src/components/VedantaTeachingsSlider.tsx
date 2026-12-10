@@ -14,6 +14,13 @@ export interface TeachingSlideItem {
 
 export const TEACHING_SLIDES: TeachingSlideItem[] = [
   {
+    id: 'slide-8',
+    filename: 'img-slider-eight.png',
+    imageSrc: '/images/vmission/slides/img-slider-eight.png',
+    theme: 'Aham Asmi — The Immutable Substratum of Being',
+    alt: 'Vedanta teaching artwork on the direct experience of Aham Asmi revealing the changeless witness beyond perishable adjuncts',
+  },
+  {
     id: 'slide-1',
     filename: 'img-slider-one.png',
     imageSrc: '/images/vmission/slides/img-slider-one.png',
@@ -61,13 +68,6 @@ export const TEACHING_SLIDES: TeachingSlideItem[] = [
     imageSrc: '/images/vmission/slides/img-slider-seven.png',
     theme: 'Ishavasyam Idam Sarvam — Everything Pervaded by the Divine',
     alt: 'Vedanta teaching artwork on the opening invocation of the Isha Upanishad contemplating the cosmic presence of the Divine',
-  },
-  {
-    id: 'slide-8',
-    filename: 'img-slider-eight.png',
-    imageSrc: '/images/vmission/slides/img-slider-eight.png',
-    theme: 'Aham Asmi — The Immutable Substratum of Being',
-    alt: 'Vedanta teaching artwork on the direct experience of Aham Asmi revealing the changeless witness beyond perishable adjuncts',
   },
 ];
 

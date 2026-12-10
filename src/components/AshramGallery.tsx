@@ -67,7 +67,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     src: '/images/vmission/events/advaita-congress-moscow.jpg',
     title: 'Annual Vedanta Camp Gathering',
     category: 'Events',
-    caption: 'Devoted spiritual seekers participating in a residential Gyana Yagna at Vedanta Ashram.',
+    caption: 'Devoted spiritual seekers participating in a residential Gyan Yagna at Vedanta Ashram.',
     objectPosition: 'center 30%',
   },
   {

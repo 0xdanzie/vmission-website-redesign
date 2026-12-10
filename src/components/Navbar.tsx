@@ -64,8 +64,8 @@ export const CLIENT_NAV_STRUCTURE: NavItem[] = [
           { label: 'Gujarati', href: '/publications?type=E-Books&lang=gujarati' },
         ],
       },
-      { label: 'Vedanta Sandesh', href: '/publications?type=Vedanta+Sandesh', description: 'Monthly spiritual ezine archive' },
-      { label: 'Vedanta Piyush', href: '/publications?type=Vedanta+Piyush', description: 'Quarterly Hindi/Gujarati journal collection' },
+      { label: 'Vedanta Sandesh', href: '/publications?type=Vedanta+Sandesh', description: 'Monthly English spiritual ezine archive' },
+      { label: 'Vedanta Piyush', href: '/publications?type=Vedanta+Piyush', description: 'Monthly Hindi journal collection' },
     ],
   },
   {
@@ -84,7 +84,7 @@ export const CLIENT_NAV_STRUCTURE: NavItem[] = [
     href: '/events',
     children: [
       { label: 'Forthcoming Programs', href: '/events#forthcoming', description: 'Upcoming satsangs, shivirs & camps' },
-      { label: 'Earlier Programs', href: '/events#earlier', description: 'Chronicle of past Gyana Yagnas' },
+      { label: 'Earlier Programs', href: '/events#earlier', description: 'Chronicle of past Gyan Yagna' },
       { label: 'Album & Chronicle', href: '/events#gallery', description: 'Historical camp archives & assembly records' },
       { label: 'All Activities', href: '/events', description: 'Thirty-six years of continuous gatherings' },
     ],
@@ -111,8 +111,8 @@ export default function Navbar() {
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const contactCloseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Hide in /admin route
-  const isAdmin = pathname?.startsWith('/admin');
+  // Hide in /admin or /cms routes
+  const isAdmin = pathname?.startsWith('/admin') || pathname?.startsWith('/cms');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -156,20 +156,38 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Row 1: Two-Tier Brand Masthead */}
+      <div className={styles.masthead} role="region" aria-label="Vedanta Mission Brand Masthead">
+        <div className={`container ${styles.mastheadInner}`}>
+          <Link href="/" className={styles.mastheadBrand} aria-label="Vedanta Mission — Home">
+            <BrandLogo variant="navbar" size="lg" priority />
+          </Link>
+          <p className={styles.mastheadSlogan}>
+            Spreading &apos;Love &amp; Light&apos; by revealing the basic oneness of all.
+          </p>
+        </div>
+      </div>
+
+      {/* Row 2: Sticky Main Navigation */}
       <header
         className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}
         role="banner"
       >
         <div className={`container ${styles.inner}`}>
-          {/* Brand Logo with approved production identities */}
-          <Link href="/" className={styles.logoLink} aria-label="Vedanta Mission — Home">
+          {/* Compact Brand Logo visible when navigation sticks during scroll */}
+          <Link
+            href="/"
+            className={`${styles.logoLink} ${scrolled ? styles.logoLinkVisible : styles.logoLinkHidden}`}
+            aria-label="Vedanta Mission — Home"
+            tabIndex={scrolled ? 0 : -1}
+          >
             {/* Approved full horizontal brand lockup: default for desktop, tablet, and standard mobile (>= 361px) */}
             <span className={styles.brandPrimary}>
-              <BrandLogo variant="navbar" size="md" priority />
+              <BrandLogo variant="navbar" size="sm" priority />
             </span>
             {/* Ultra-narrow fallback (<= 360px): emblem mark */}
             <span className={styles.brandUltraNarrow}>
-              <BrandLogo variant="emblem" size="md" priority />
+              <BrandLogo variant="emblem" size="sm" priority />
             </span>
           </Link>
 
@@ -342,7 +360,7 @@ export default function Navbar() {
                     <span className={styles.contactDropdownDesc}>Ashram address, directions & visiting hours</span>
                   </Link>
                   <a
-                    href="https://wa.me/919826959480"
+                    href="https://wa.me/917000361938"
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.contactDropdownItem}
@@ -350,7 +368,7 @@ export default function Navbar() {
                     onClick={() => setContactDropdownOpen(false)}
                   >
                     <span className={styles.contactDropdownLabel}>WhatsApp Direct</span>
-                    <span className={styles.contactDropdownDesc}>+91 98269 59480 direct assistance</span>
+                    <span className={styles.contactDropdownDesc}>+91 7000361938 direct assistance</span>
                   </a>
                   <a
                     href="mailto:vmission@gmail.com"

@@ -30,8 +30,19 @@ export default function CinematicEntryOverlay() {
 
   useEffect(() => {
 
+    const markEntrySeen = () => {
+      document.documentElement.classList.add('vm-entry-seen');
+      try {
+        sessionStorage.setItem(SESSION_STORAGE_KEY, 'true');
+      } catch {
+        // sessionStorage write fallback
+      }
+      window.dispatchEvent(new Event('vm-entry-complete'));
+    };
+
     if (!ENTRY_SCENE_ENABLED || !isHomepage) {
       setIsActive(false);
+      markEntrySeen();
       return;
     }
 
@@ -42,6 +53,7 @@ export default function CinematicEntryOverlay() {
 
     if (isBypass) {
       setIsActive(false);
+      markEntrySeen();
       return;
     }
 
@@ -52,6 +64,7 @@ export default function CinematicEntryOverlay() {
 
     if (prefersReducedMotion && !isForce) {
       setIsActive(false);
+      markEntrySeen();
       return;
     }
 
@@ -60,6 +73,7 @@ export default function CinematicEntryOverlay() {
       const alreadySeen = sessionStorage.getItem(SESSION_STORAGE_KEY) === 'true';
       if (alreadySeen && !isForce) {
         setIsActive(false);
+        markEntrySeen();
         return;
       }
     } catch {
@@ -95,12 +109,7 @@ export default function CinematicEntryOverlay() {
       if (typeof window !== 'undefined' && window.lenisInstance) {
         window.lenisInstance.start();
       }
-      try {
-        sessionStorage.setItem(SESSION_STORAGE_KEY, 'true');
-        document.documentElement.classList.add('vm-entry-seen');
-      } catch {
-        // sessionStorage write fallback
-      }
+      markEntrySeen();
     }
 
     return () => {
@@ -133,12 +142,13 @@ export default function CinematicEntryOverlay() {
           if (typeof window !== 'undefined' && window.lenisInstance) {
             window.lenisInstance.start();
           }
+          document.documentElement.classList.add('vm-entry-seen');
           try {
             sessionStorage.setItem(SESSION_STORAGE_KEY, 'true');
-            document.documentElement.classList.add('vm-entry-seen');
           } catch {
             // Ignore
           }
+          window.dispatchEvent(new Event('vm-entry-complete'));
         }
       }}
     >

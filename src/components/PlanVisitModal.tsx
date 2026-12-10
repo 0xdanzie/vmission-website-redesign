@@ -166,7 +166,7 @@ export default function PlanVisitModal({ isOpen, onClose }: Props) {
                     className="form-input"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 9826959480"
+                    placeholder="+91 7000361938"
                   />
                 </div>
               </div>
@@ -202,7 +202,7 @@ export default function PlanVisitModal({ isOpen, onClose }: Props) {
               <div className={styles.infoBox}>
                 <p><strong>Ashram Address:</strong> 2948, Sector-E, Sudama Nagar, Indore, M.P. – 452009</p>
                 <p><strong>Ashram Helpline:</strong> +91 7000361938</p>
-                <p><strong>Guruji Contact:</strong> +91 98269 59480</p>
+                <p><strong>Guruji Contact:</strong> +91 7000361938</p>
               </div>
               <button type="button" className={styles.btnPrimary} onClick={onClose}>
                 Close

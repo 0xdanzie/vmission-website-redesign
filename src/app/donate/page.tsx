@@ -511,7 +511,7 @@ ${donorName}`;
     ackEmailSubject
   )}&body=${encodeURIComponent(ackEmailBody)}`;
 
-  const ackWhatsAppHref = `https://wa.me/919826959480?text=${encodeURIComponent(
+  const ackWhatsAppHref = `https://wa.me/917000361938?text=${encodeURIComponent(
     `*Hari Om Vedanta Ashram*\n\nHere are details of my Seva offering:\n• *Donor:* ${donorName}\n• *Purpose:* ${purposeString}\n• *Amount:* ₹${amount}\n• *Method:* ${method}\n• *UTR / Ref:* ${utrNumber}\n• *Date:* ${txDate}\n• *Email:* ${donorEmail}\n• *PAN:* ${donorPan || 'N/A'}\n\nPlease verify and acknowledge.`
   )}`;
 
@@ -727,11 +727,11 @@ ${donorName}`;
               <div className={styles.bankRow}>
                 <span className={styles.bankKey}>PayTM / Mobile Number</span>
                 <div className={styles.bankValGroup}>
-                  <span className={styles.bankVal}>+91 98269 59480</span>
+                  <span className={styles.bankVal}>+91 7000361938</span>
                   <button
                     type="button"
                     className={styles.btnCopyMini}
-                    onClick={() => copyToClipboard('+919826959480', 'PayTM Number')}
+                    onClick={() => copyToClipboard('+917000361938', 'PayTM Number')}
                   >
                     Copy
                   </button>
@@ -1295,7 +1295,7 @@ ${donorName}`;
                   <div>
                     <h3 className={styles.stepTitle}>Send Directly to Ashram</h3>
                     <p className={styles.stepDesc}>
-                      Transmit your prepared message to <strong>vmission@gmail.com</strong> or WhatsApp <strong>+91 98269 59480</strong>. The Ashram office will verify the entry and issue your official receipt.
+                      Transmit your prepared message to <strong>vmission@gmail.com</strong> or WhatsApp <strong>+91 7000361938</strong>. The Ashram office will verify the entry and issue your official receipt.
                     </p>
                   </div>
                 </div>
@@ -1572,7 +1572,7 @@ ${donorName}`;
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                         </svg>
-                        Send via WhatsApp (+91 98269 59480)
+                        Send via WhatsApp (+91 7000361938)
                       </a>
 
                       <button

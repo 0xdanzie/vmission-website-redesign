@@ -322,7 +322,7 @@ function PublicationsContent() {
               title="View all publications"
             >
               <span className={styles.registryNumber}>{totalCount}</span>
-              <span className={styles.registryLabel}>Catalogued Works</span>
+              <span className={styles.registryLabel}>Archive Collection</span>
               <span className={styles.registrySub}>All Archival Works</span>
             </button>
 
@@ -336,7 +336,7 @@ function PublicationsContent() {
               title="Filter archive to Vedanta Sandesh"
             >
               <span className={styles.registryNumber}>{sandeshCount}</span>
-              <span className={styles.registryLabel}>Vedanta Sandesh</span>
+              <span className={styles.registryLabel}>Vedanta Sandesh (English)</span>
               <span className={styles.registrySub}>English Monthly Issues</span>
             </button>
 
@@ -350,7 +350,7 @@ function PublicationsContent() {
               title="Filter archive to Vedanta Piyush"
             >
               <span className={styles.registryNumber}>{piyushCount}</span>
-              <span className={styles.registryLabel}>Vedanta Piyush</span>
+              <span className={styles.registryLabel}>Vedanta Piyush (Hindi)</span>
               <span className={styles.registrySub}>Hindi Monthly Issues</span>
             </button>
 
@@ -364,8 +364,8 @@ function PublicationsContent() {
               title="Jump to Curated E-Book Vault"
             >
               <span className={styles.registryNumber}>{ebooksCount}</span>
-              <span className={styles.registryLabel}>E-Book Treatises</span>
-              <span className={styles.registrySub}>Recovered Authentic Volumes</span>
+              <span className={styles.registryLabel}>E-Books</span>
+              <span className={styles.registrySub}>Philosophical Treatises</span>
             </button>
 
             <button
@@ -378,13 +378,13 @@ function PublicationsContent() {
               title="Filter archive to Study & Chant Texts"
             >
               <span className={styles.registryNumber}>{studyTextsCount}</span>
-              <span className={styles.registryLabel}>Study Texts</span>
+              <span className={styles.registryLabel}>Sanskrit Texts &amp; Chants</span>
               <span className={styles.registrySub}>Sanskrit Mūla &amp; Chants</span>
             </button>
 
             <div className={styles.registryItemStatic}>
               <span className={styles.registryNumber}>{minYear}–{maxYear}</span>
-              <span className={styles.registryLabel}>Corpus Epoch</span>
+              <span className={styles.registryLabel}>Digital Archive</span>
               <span className={styles.registrySub}>Documented Digital Era</span>
             </div>
           </div>
@@ -396,10 +396,10 @@ function PublicationsContent() {
         <div className="container">
           <div className={styles.intro} data-reveal>
             <span className={styles.overline}>Curated Library Vault</span>
-            <h2 id="vault-title" className={styles.h2}>Recovered Philosophical Treatises</h2>
+            <h2 id="vault-title" className={styles.h2}>Vedantic Treatises</h2>
             <div className={styles.rule} data-rule />
             <p className={styles.lead}>
-              {ebooksList.length > 0 ? `${ebooksList.length === 8 ? 'Eight' : ebooksList.length} foundational` : 'Foundational'} treatises and scriptural monographs authored by Pujya Swami Atmananda Saraswati, preserved with their authentic recovered original artwork and complete PDF scriptural texts.
+              Explore foundational Vedantic works and philosophical writings by Pujya Swami Atmananda Saraswati. Access the original publications and their corresponding digital editions for study and reference.
             </p>
           </div>
 
@@ -410,10 +410,7 @@ function PublicationsContent() {
                 <TiltCard key={book.id} max={5} className={styles.vaultCard}>
                   <div className={styles.vaultCover} data-cover-lift>
                     {resolvedCover ? (
-                      <>
-                        <img src={resolvedCover} alt={`Cover of ${book.title}`} className={styles.coverImg} loading="lazy" />
-                        <span className={styles.verifiedTag}>Authentic Cover</span>
-                      </>
+                      <img src={resolvedCover} alt={`Cover of ${book.title}`} className={styles.coverImg} loading="lazy" />
                     ) : (
                       <PublicationPlaceholder publication={book} />
                     )}
@@ -492,10 +489,7 @@ function PublicationsContent() {
                 <article key={issue.id} className={styles.issue}>
                   <div className={styles.issueCover} data-cover-lift>
                     {resolvedCover ? (
-                      <>
-                        <img src={resolvedCover} alt={`Cover of ${issue.title}`} className={styles.coverImg} loading="lazy" />
-                        <span className={styles.verifiedTag}>Authentic Cover</span>
-                      </>
+                      <img src={resolvedCover} alt={`Cover of ${issue.title}`} className={styles.coverImg} loading="lazy" />
                     ) : (
                       <PublicationPlaceholder publication={issue} />
                     )}
