@@ -14,6 +14,13 @@ enum UserStatus {
   DISABLED
 }
 
+enum ContentRevisionAction {
+  CREATE
+  UPDATE
+  DELETE
+  RESTORE
+}
+
 enum MediaStatus {
   ACTIVE
   PROCESSING
@@ -30,11 +37,12 @@ model User {
   created_at    DateTime   @default(now()) @db.DateTime(3)
   updated_at    DateTime   @updatedAt @db.DateTime(3)
 
-  roles          UserRole[]
-  sessions       UserSession[]
-  uploaded_media MediaAsset[]  @relation("MediaUploader")
-  audit_logs     AuditLog[]    @relation("AuditActor")
-  assigned_roles UserRole[]    @relation("RoleAssigner")
+  roles             UserRole[]
+  sessions          UserSession[]
+  uploaded_media    MediaAsset[]      @relation("MediaUploader")
+  audit_logs        AuditLog[]        @relation("AuditActor")
+  assigned_roles    UserRole[]        @relation("RoleAssigner")
+  content_revisions ContentRevision[] @relation("ContentRevisionAuthor")
 
   @@index([status])
   @@map("users")
@@ -159,10 +167,11 @@ model MediaAsset {
 
   uploader User? @relation("MediaUploader", fields: [uploaded_by_id], references: [id], onDelete: SetNull)
 
-  acharya_media     AcharyaMedia[]
-  event_media       EventMedia[]
-  publication_media PublicationMedia[]
-  teaching_media    TeachingMedia[]
+  acharya_media      AcharyaMedia[]
+  event_media        EventMedia[]
+  publication_media  PublicationMedia[]
+  teaching_media     TeachingMedia[]
+  page_section_media PageSectionMedia[]
 
   @@unique([storage_provider, storage_key])
   @@index([uploaded_by_id])
@@ -188,6 +197,26 @@ model AuditLog {
   @@index([entity_type, entity_id])
   @@index([action, created_at])
   @@map("audit_logs")
+}
+
+model ContentRevision {
+  id             String                @id @default(uuid()) @db.Char(36)
+  entity_type    String                @db.VarChar(80)
+  entity_id      String                @db.VarChar(191)
+  version_number Int
+  action         ContentRevisionAction
+  snapshot       Json
+  change_summary String?               @db.Text
+  created_by_id  String?               @db.Char(36)
+  created_at     DateTime              @default(now()) @db.DateTime(3)
+
+  created_by User? @relation("ContentRevisionAuthor", fields: [created_by_id], references: [id], onDelete: SetNull)
+
+  @@unique([entity_type, entity_id, version_number])
+  @@index([entity_type, entity_id, created_at])
+  @@index([created_by_id, created_at])
+  @@index([created_at])
+  @@map("content_revisions")
 }
 
 model Acharya {
@@ -419,7 +448,8 @@ model Event {
   created_at         DateTime  @default(now()) @db.DateTime(3)
   updated_at         DateTime  @updatedAt @db.DateTime(3)
 
-  media EventMedia[]
+  media         EventMedia[]
+  page_sections PageSectionEvent[]
 
   @@index([is_published, start_date])
   @@index([type, is_published])
@@ -474,6 +504,7 @@ model Publication {
   links          PublicationLink[]
   media          PublicationMedia[]
   teaching_links TeachingPublicationLink[]
+  page_sections  PageSectionPublication[]
 
   @@index([type, is_published])
   @@index([year, month])
@@ -583,8 +614,9 @@ model Teaching {
   created_at   DateTime @default(now()) @db.DateTime(3)
   updated_at   DateTime @updatedAt @db.DateTime(3)
 
-  publications TeachingPublicationLink[]
-  media        TeachingMedia[]
+  publications  TeachingPublicationLink[]
+  media         TeachingMedia[]
+  page_sections PageSectionTeaching[]
 
   @@index([format, is_published])
   @@index([language, is_published])
@@ -652,4 +684,149 @@ model BlogPost {
   @@index([destination_type])
   @@index([is_published, sort_order])
   @@map("blog_posts")
+}
+
+model Page {
+  id              String   @id @default(uuid()) @db.Char(36)
+  route_path      String   @unique @db.VarChar(500)
+  title           String   @db.VarChar(255)
+  template        String   @default("STANDARD") @db.VarChar(100)
+  description     String?  @db.Text
+  seo_title       String?  @db.VarChar(255)
+  seo_description String?  @db.VarChar(500)
+  og_image_url    String?  @db.VarChar(1000)
+  is_system_page  Boolean  @default(false)
+  is_published    Boolean  @default(false)
+  sort_order      Int      @default(0)
+  created_at      DateTime @default(now()) @db.DateTime(3)
+  updated_at      DateTime @updatedAt @db.DateTime(3)
+
+  sections PageSection[]
+
+  @@index([is_published, sort_order])
+  @@map("pages")
+}
+
+model PageSection {
+  id           String   @id @default(uuid()) @db.Char(36)
+  page_id      String   @db.Char(36)
+  section_key  String   @db.VarChar(191)
+  section_type String   @db.VarChar(100)
+  title        String?  @db.VarChar(255)
+  subtitle     String?  @db.VarChar(500)
+  content      Json?
+  settings     Json?
+  is_enabled   Boolean  @default(true)
+  sort_order   Int      @default(0)
+  created_at   DateTime @default(now()) @db.DateTime(3)
+  updated_at   DateTime @updatedAt @db.DateTime(3)
+
+  page         Page                     @relation(fields: [page_id], references: [id], onDelete: Cascade)
+  media        PageSectionMedia[]
+  teachings    PageSectionTeaching[]
+  events       PageSectionEvent[]
+  publications PageSectionPublication[]
+
+  @@unique([page_id, section_key])
+  @@index([page_id, is_enabled, sort_order])
+  @@index([section_type])
+  @@map("page_sections")
+}
+
+model PageSectionMedia {
+  page_section_id String   @db.Char(36)
+  media_asset_id  String   @db.Char(36)
+  media_role      String   @default("CONTENT") @db.VarChar(80)
+  sort_order      Int      @default(0)
+  created_at      DateTime @default(now()) @db.DateTime(3)
+
+  page_section PageSection @relation(fields: [page_section_id], references: [id], onDelete: Cascade)
+  media_asset  MediaAsset  @relation(fields: [media_asset_id], references: [id], onDelete: Restrict)
+
+  @@id([page_section_id, media_asset_id, media_role])
+  @@index([media_asset_id])
+  @@map("page_section_media")
+}
+
+model PageSectionTeaching {
+  page_section_id String   @db.Char(36)
+  teaching_id     String   @db.Char(36)
+  sort_order      Int      @default(0)
+  created_at      DateTime @default(now()) @db.DateTime(3)
+
+  page_section PageSection @relation(fields: [page_section_id], references: [id], onDelete: Cascade)
+  teaching     Teaching    @relation(fields: [teaching_id], references: [id], onDelete: Restrict)
+
+  @@id([page_section_id, teaching_id])
+  @@index([teaching_id])
+  @@map("page_section_teachings")
+}
+
+model PageSectionEvent {
+  page_section_id String   @db.Char(36)
+  event_id        String   @db.Char(36)
+  sort_order      Int      @default(0)
+  created_at      DateTime @default(now()) @db.DateTime(3)
+
+  page_section PageSection @relation(fields: [page_section_id], references: [id], onDelete: Cascade)
+  event        Event       @relation(fields: [event_id], references: [id], onDelete: Restrict)
+
+  @@id([page_section_id, event_id])
+  @@index([event_id])
+  @@map("page_section_events")
+}
+
+model PageSectionPublication {
+  page_section_id String   @db.Char(36)
+  publication_id  String   @db.Char(36)
+  sort_order      Int      @default(0)
+  created_at      DateTime @default(now()) @db.DateTime(3)
+
+  page_section PageSection @relation(fields: [page_section_id], references: [id], onDelete: Cascade)
+  publication  Publication @relation(fields: [publication_id], references: [id], onDelete: Restrict)
+
+  @@id([page_section_id, publication_id])
+  @@index([publication_id])
+  @@map("page_section_publications")
+}
+
+model Enquiry {
+  id         String   @id @default(uuid()) @db.Char(36)
+  name       String   @db.VarChar(191)
+  email      String   @db.VarChar(320)
+  phone      String?  @db.VarChar(50)
+  purpose    String   @db.VarChar(191)
+  message    String   @db.LongText
+  status     String   @default("New") @db.VarChar(30)
+  created_at DateTime @default(now()) @db.DateTime(3)
+  updated_at DateTime @updatedAt @db.DateTime(3)
+
+  @@index([status, created_at])
+  @@index([email])
+  @@map("enquiries")
+}
+
+model Donation {
+  id                  String   @id @default(uuid()) @db.Char(36)
+  donor_name          String   @db.Text
+  donor_email         String?  @db.VarChar(320)
+  donor_phone         String?  @db.VarChar(50)
+  donor_pan           String?  @db.VarChar(20)
+  category            String   @db.Text
+  amount              Decimal  @db.Decimal(18, 2)
+  method              String   @db.VarChar(50)
+  transaction_reference String?  @db.VarChar(191)
+  verification_status String   @default("Pending") @db.VarChar(30)
+  receipt_status      String   @default("Pending") @db.VarChar(30)
+  tx_date             DateTime @default(dbgenerated("(curdate())")) @db.Date
+  notes               String?  @db.LongText
+  created_at          DateTime @default(now()) @db.DateTime(3)
+  updated_at          DateTime @updatedAt @db.DateTime(3)
+
+  @@index([verification_status, created_at])
+  @@index([receipt_status])
+  @@index([created_at])
+  @@index([tx_date])
+  @@index([donor_email])
+  @@map("donations")
 }
